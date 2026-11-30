@@ -13,6 +13,7 @@ ap.add_argument('--src', default='/tmp/claude-0/src')
 ap.add_argument('--out', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data'))
 ap.add_argument('--fetch', action='store_true')
 ap.add_argument('--days', type=int, default=7)
+ap.add_argument('--session-links', action='store_true', help='add waiting_on_dinis[].agents[].session_url (the signed exception of 30 Nov); off by default, publish only with Dinis\'s confirmation')
 A = ap.parse_args()
 SRC, OUT = os.path.abspath(A.src), os.path.abspath(A.out)
 NOW = datetime.datetime.now(datetime.timezone.utc)
@@ -123,6 +124,7 @@ for a in acc_json['accounts']:
 
 # ---------- agents ----------
 agents, seen = [], {}
+AGENT_SESS = {}  # agent name -> (session text from its own agent.json, repo, path); used only for the signed exception on session links
 WAKE_KEYS = ('wakes', 'wake')
 sched_by_acc = collections.defaultdict(list)
 def rhythm_of(txt):
@@ -150,6 +152,7 @@ for f in sorted(glob.glob(f'{SRC}/*/site/factory/**/agent.json', recursive=True)
           'has_session': bool(j.get('session')), 'placeholder': bool(re.search(r'placeholder|not yet joined', st + str(j.get('role')), re.I)),
           'source': src(repo, rel)}
     seen[nm] = ag; agents.append(ag)
+    AGENT_SESS[nm] = (str(j.get('session') or ''), repo, rel)
     for k in WAKE_KEYS:
         w = j.get(k)
         if isinstance(w, (str, list)) and w:
@@ -464,6 +467,44 @@ for ak in (jl(f'{HERE}/asks.json') or {}).get('asks', []):
            'blocks': ak['blocks'], 'time_to_act': ta, 'act_link': ak['act_link'], 'link': ak['act_link'], 'unblocks': ak['unblocks'], 'since': since,
            'current': since >= (NOW - datetime.timedelta(days=3)).strftime('%Y-%m-%d'), 'note': ak.get('note'), 'src': srcids}
     curated.append(out)
+# Signed exception (cl-1.maestro's record 915e3f0 in Site__Agent__Maestro__Claude__1, cl-1/decisions/2026-11-30-session-links-exception.md):
+# session links of the agents named in the asks, in waiting_on_dinis[].agents[].session_url only, each from that agent's public area.
+SESSION_RX = re.compile(r'(?:https://claude\.ai/code/)?(session_[0-9A-Za-z]{20,})')
+def session_for(full):
+    for nm, (sess, repo, rel) in AGENT_SESS.items():
+        if fullnames(nm) != full: continue
+        if seen[nm]['placeholder']: continue  # a placeholder's session field is not necessarily the incumbent's own
+        m = SESSION_RX.search(sess)
+        if m: return 'https://claude.ai/code/' + m.group(1), S(repo, rel)
+        area = os.path.dirname(f'{SRC}/{repo}/{rel}')
+        for fn in ('now.md', 'restart.md'):
+            fp = f'{area}/{fn}'
+            if os.path.exists(fp):
+                for line in open(fp).read().splitlines()[:60]:
+                    if nm in line or full in line:
+                        m = SESSION_RX.search(line)
+                        if m: return 'https://claude.ai/code/' + m.group(1), S(repo, os.path.relpath(fp, f'{SRC}/{repo}'))
+        return None, S(repo, rel)
+    return mention_session(full)
+def mention_session(full):
+    # fallback: the agent's own line in a public area file (a cell's now.md, a maestro's now.md or restart.md): its name followed within 60 characters by a session id
+    old = re.sub(r'^cl-(\d)\.', lambda m: 'abcdef'[int(m.group(1)) - 1] + '.', full)
+    cands = [(r, f) for r, f in [(c['repo'], 'now.md') for c in cells] + [('AgileCell__Studio__Production-Office', 'now.md')]] + \
+            [('Site__Agent__Maestro', f'site/factory/dinis-cruz/account-{x}/{fn}') for x in 'abcf' for fn in ('now.md', 'restart.md')]
+    for r, f in cands:
+        fp = f'{SRC}/{r}/{f}'
+        if not os.path.exists(fp): continue
+        for line in open(fp).read().splitlines():
+            for nm in (full, old):
+                m = re.search(r'(?<![\w.-])' + re.escape(nm) + r'(?![\w-])[^\n]{0,60}?(session_[0-9A-Za-z]{20,})', line)
+                if m: return 'https://claude.ai/code/' + m.group(1), S(r, f)
+    return None, None
+for c in (curated if A.session_links else []):
+    names = []
+    for n in list(c['blocks']['who']) + ([c['who']] if c['who'] else []) + ([c['recommendation']['by']] if c.get('recommendation') else []):
+        if n and n not in names: names.append(n)
+    c['agents'] = [dict(zip(('session_url', 'src'), session_for(n)), agent=n) for n in names]
+    c['agents'] = [{'agent': a['agent'], 'session_url': a['session_url'], 'src': a['src']} for a in c['agents']]
 curated.sort(key=lambda x: (-x['unblocks'], x['since']), reverse=False)
 curated.sort(key=lambda x: (-x['unblocks'], -int(x['since'].replace('-', ''))))
 wait10 = [dict(c) for c in curated][:10]
@@ -497,9 +538,10 @@ side = {'agents': [{'team': g['team'], 'account': g['account'], 'state': g['stat
 os.makedirs(OUT, exist_ok=True)
 js = json.dumps(est, indent=1, ensure_ascii=False)
 # final guard: nothing on the never list may survive in the output
+jsg = re.sub(r'"session_url": "https://claude\.ai/code/session_[0-9A-Za-z]+"', '"session_url": "ok"', js)
 for kind_, rx in RULES[:4]:
-    if rx.search(js):
-        m = rx.search(js); print('LEAK GUARD', kind_, m.group(0)[:20], file=sys.stderr)
+    if rx.search(jsg):
+        m = rx.search(jsg); print('LEAK GUARD', kind_, m.group(0)[:20], file=sys.stderr)
 for pat in ('[left out]', 'Site__Artist', 'Site__Designer', 'Site__Founder', 'Site__Talent') + tuple(people) + tuple(people_slugs):
     if pat.lower() in js.lower(): print('LEAK GUARD text', pat, file=sys.stderr)
 open(f'{OUT}/estate.json', 'w').write(js + '\n'); open(f'{OUT}/agents.json', 'w').write(json.dumps(side, indent=1, ensure_ascii=False) + '\n')

@@ -47,11 +47,12 @@ excl = collections.Counter()
 PEOPLE_GROUPS = {'artist', 'cv', 'designer', 'founder', 'manager', 'author', 'talent', 'sport', 'business'}
 people = set()
 for x in INV:
-    if x['group'] in PEOPLE_GROUPS:
-        for w in re.findall(r"[A-Z][\w'-]+(?:\s+[A-Z][\w'-]+)+", x['title'] or ''):
-            people.add(w)
-        for part in (x['label'] or '').split('-'):
-            pass
+    if x['group'] in {'artist', 'cv', 'designer', 'founder', 'manager', 'author', 'sport'} and x['provider'] != 'dinis' and x['label'] not in ('padel', 'one-human-nine-agents'):
+        t = (x['title'] or '').split(':')[0].split(',')[0].strip()
+        if t: people.add(t)
+        people.add(' '.join(w.capitalize() for w in x['label'].split('-')))
+people -= {'Padel', 'Oscar'} | {'Oscar'}
+people.add('Oscar')
 ALLOWED = ('Dinis', 'Angelo', 'Mondweep')
 RULES = [
     ('session id or session URL', re.compile(r'https?://claude\.ai/code/\S+|session_[0-9A-Za-z]{8,}')),
@@ -139,7 +140,7 @@ for f in sorted(glob.glob(f'{SRC}/*/site/factory/**/agent.json', recursive=True)
     note_src(repo)
     ag = {'name': nm, 'account': acc, 'team': repo.replace('Site__Agent__', ''), 'role': scrub(str(j.get('role') or '')[:240]),
           'state': scrub(st.split(':')[0].split(';')[0][:60]),
-          'placeholder': bool(re.search(r'placeholder|not yet joined', st + str(j.get('role')), re.I)),
+          'has_session': bool(j.get('session')), 'placeholder': bool(re.search(r'placeholder|not yet joined', st + str(j.get('role')), re.I)),
           'source': src(repo, rel)}
     seen[nm] = ag; agents.append(ag)
     for k in WAKE_KEYS:
@@ -254,23 +255,99 @@ for w in wait:
     if w['text'] not in s: s.add(w['text']); dedup.append(w)
 wait = dedup
 
-# ---------- assemble ----------
+# ---------- assemble in the film lead's schema (estate-debrief/1) ----------
 real = [a for a in agents if not a['placeholder']]
-est = {'schema': 'estate/1', 'generated_at': NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), 'generator': 'tools/collect.py in SovereignWebsite/Site__Agent__Data-Analyst',
-       'never_list_applied': True, 'exclusions': 'data/excluded.md',
-       'totals': {'accounts': len(accounts), 'agents': len(real), 'agent_areas_incl_placeholders': len(agents), 'cells': len(cells),
-                  'repositories': repositories['total'], 'schedules': schedules['total'], 'commits_7d': activity['total_commits'],
-                  'repos_active_7d': activity['repos_active'], 'waiting_on_dinis': len(wait)},
-       'accounts': accounts, 'cells': cells, 'agents': agents, 'schedules': schedules, 'repositories': repositories, 'activity': activity,
-       'waiting_on_dinis': wait, 'sources': sorted(sources.values(), key=lambda x: x['repo'])}
+sid = {}
+def S(repo):
+    if repo not in sid:
+        note_src(repo); sid[repo] = f's{len(sid)+1}'
+    return sid[repo]
+def url_of(repo, path=''):
+    return f'https://github.com/SovereignWebsite/{repo}/blob/dev/{path}' if path else f'https://github.com/SovereignWebsite/{repo}'
+S('Site__Agent__Maestro'); S('SovereignWebsite__IaC'); S('Site__Agent__Studio')
+cell_acc = collections.Counter(account_of(c['lead']) for c in cells)
+acc_commits = {a: sum(c.values()) for a, c in per_acc_day.items()}
+hb = jl(f'{SRC}/Site__Agent__Maestro__Claude__1/site/heartbeat.json') or {}
+team_names = collections.defaultdict(list)
+for g in real: team_names[g['team']].append(g['name'])
+def rhythm_family(r):
+    r = r.lower()
+    if re.search(r'disabled|none active|^$', r): return 'off or not set'
+    if re.search(r'every 2 ?h|2-hourly|every two hours', r): return 'every 2 hours'
+    if re.search(r'every 4 ?h|4-hourly|every four hours', r): return 'every 4 hours'
+    if re.search(r'hourly', r): return 'hourly'
+    if re.search(r'daily|\d\d:\d\d.*(and|,)', r): return 'a few times a day'
+    return 'other'
+by_rhythm = collections.Counter(); sched_acc = []
+for a, lst in sched_by_acc.items():
+    for x in lst: by_rhythm[rhythm_family(x['rhythm'])] += 1
+def account_row(a):
+    i = a['id']; mine = [g for g in real if g['account'] == i]
+    top = collections.Counter(g['team'] for g in mine).most_common(1)
+    hl = []
+    if mine: hl.append({'text': f"{len(mine)} agents with their own areas" + (f", most in the {top[0][0]} team" if top else ''), 'src': [S('Site__Agent__Maestro')]})
+    if acc_commits.get(i): hl.append({'text': f"{acc_commits[i]} commits signed by its agents in the last {A.days} days", 'src': ['all']})
+    if cell_acc.get(i): hl.append({'text': f"leads {cell_acc[i]} cell{'s' if cell_acc[i] > 1 else ''}", 'src': [S('SovereignWebsite__IaC')]})
+    if a['schedule_count']: hl.append({'text': f"{a['schedule_count']} wake schedule{'s' if a['schedule_count'] > 1 else ''} written in its areas", 'src': [S('Site__Agent__Maestro')]})
+    if a.get('status') and len(hl) < 3: hl.append({'text': f"status as written by the maestros: {a['status']}", 'src': [S('Site__Agent__Maestro')]})
+    return {'id': i, 'label': f"Account {a['was']}" if a.get('was') else i, 'platform': a['platform'], 'role': a['runs'], 'maestro': a['maestro'],
+            'agents': len(mine), 'cells': cell_acc.get(i, 0), 'sessions': sum(1 for g in mine if g['has_session']),
+            'schedules': a['schedule_count'], 'last_heartbeat': hb.get('at') if i == hb.get('account') else None,
+            'highlights': hl[:3], 'src': [S('Site__Agent__Maestro')]}
+# film versions per day (first commit that added each version folder in the studio clone)
+fv = collections.Counter()
+for d in glob.glob(f'{studio}/*/v*') + glob.glob(f'{studio}/*/*/v*'):
+    if os.path.isdir(d) and re.search(r'/v[\d.]+$', d):
+        first = sh(['git', 'log', '--diff-filter=A', '--format=%cs', '--', d[len(f'{SRC}/Site__Agent__Studio/'):]], cwd=f'{SRC}/Site__Agent__Studio').split()
+        if first: fv[first[-1]] += 1
+act_days = [{'date': d['date'], 'commits': d['commits'], 'cells_started': next(x['cells'] for x in activity['cells_started_per_day'] if x['date'] == d['date']), 'film_versions': fv.get(d['date'], 0)} for d in activity['per_day']]
+kinds = collections.Counter()
+for x in INV:
+    n = x['repo']
+    kinds['cell' if x['group'] == 'cells' else 'account home' if re.match(r'Site__Agent__(Maestro|Router)__', n) else 'agent home' if x['group'] == 'agents' or x['home'] else 'iac' if n == 'SovereignWebsite__IaC' else 'site'] += 1
+# waiting on Dinis: at most 10, newest areas first, spread across accounts
+who = {a['id']: a['maestro'] for a in accounts}
+def wsince(w):
+    return sh(['git', 'log', '-1', '--format=%cs', '--', w['source']['path']], cwd=f"{SRC}/{w['source']['repo']}").strip()
+for w in wait: w['since'] = wsince(w)
+pool = sorted([w for w in wait if 'moves.json' not in w['source']['path']], key=lambda w: w['since'], reverse=True)
+picked, peracc = [], collections.Counter()
+for w in pool:
+    if peracc[w['account']] < 3 and len(picked) < 10: picked.append(w); peracc[w['account']] += 1
+wait10 = [{'what': w['text'][:200], 'who': who.get(w['account']) or w['account'], 'link': url_of(w['source']['repo'], w['source']['path']), 'since': w['since'], 'src': [S(w['source']['repo'])]} for w in picked]
+ex_list = [{'kind': k, 'count': n} for k, n in sorted(excl.items())]
+est = {'schema': 'estate-debrief/1', 'read_at': READ_AT, 'window': {'from': activity['window']['from'], 'to': activity['window']['to']},
+       'sources': [], 'accounts': [account_row(a) for a in accounts],
+       'cells': [{'name': c['repo'], 'topic': c['topic'], 'title': c['title'], 'address': c['address'], 'lead': c['lead'], 'status': c['status'],
+                  'started': c['started'], 'account': account_of(c['lead']), 'films': [{'title': c['title'], 'version': v, 'status': c['status']} for v in c['versions']],
+                  'src': [S(c['repo'])]} for c in cells],
+       'agents': {'total': len(real), 'by_team': [{'team': t, 'count': len(n), 'names': sorted(n)} for t, n in sorted(team_names.items(), key=lambda kv: -len(kv[1]))],
+                  'by_account': [{'account': a['id'], 'count': sum(1 for g in real if g['account'] == a['id'])} for a in accounts] + ([{'account': 'unknown', 'count': sum(1 for g in real if g['account'] == 'unknown')}] if any(g['account'] == 'unknown' for g in real) else []),
+                  'note': 'Agents with an agent.json in a public area, placeholders excluded; team is the seat repository; role text as written is in data/agents.json.', 'src': [S('Site__Agent__Maestro')]},
+       'sessions': {'total': sum(1 for g in real if g['has_session']), 'active': sum(1 for g in real if g['has_session'] and re.match(r'working|active|waiting|setting|starting|live|cell running|set up', g['state'])),
+                    'by_account': [{'account': a['id'], 'count': sum(1 for g in real if g['account'] == a['id'] and g['has_session']), 'active': sum(1 for g in real if g['account'] == a['id'] and g['has_session'] and re.match(r'working|active|waiting|setting|starting|live|cell running|set up', g['state']))} for a in accounts],
+                    'how_counted': 'one session per agent area that names a session; written by the agents, not read from Claude, so a session that stopped without updating its area still counts', 'src': [S('Site__Agent__Maestro')]},
+       'schedules': {'total': schedules['total'], 'by_rhythm': [{'rhythm': k, 'count': v} for k, v in by_rhythm.most_common()],
+                     'by_account': [{'account': k, 'count': len(v)} for k, v in sorted(sched_by_acc.items())],
+                     'how_counted': 'wake or wakes fields in agents\' own areas; none or disabled counted under "off or not set"; ids removed; accounts where agents write no wake show 0', 'src': [S('Site__Agent__Maestro')]},
+       'repositories': {'total': len(INV), 'by_kind': [{'kind': k, 'count': v} for k, v in kinds.most_common()], 'by_group': repositories['by_group'], 'src': [S('SovereignWebsite__IaC')]},
+       'activity': {'days': act_days, 'top_repos': [{'repo': x['repo'], 'commits': x['commits']} for x in activity['per_repo_top'][:10]],
+                    'top_agents': [{'agent': x['agent'], 'commits': x['commits']} for x in activity['per_agent_top'][:10]],
+                    'by_account_per_day': activity['per_account_per_day'], 'total_commits': activity['total_commits'], 'repos_active': activity['repos_active'],
+                    'note': 'git log of each repository clone; commits without an Agent: trailer (' + str(activity['commits_without_agent_trailer']) + ') count in days and repos but not in agents. Branches: default branch only.', 'src': ['all']},
+       'waiting_on_dinis': wait10, 'excluded': ex_list}
+for repo, i in sorted(sid.items(), key=lambda t: t[1]):
+    est['sources'].append({'id': i, 'repo': 'SovereignWebsite/' + repo, 'path': 'see each figure', 'ref': 'dev', 'commit': sources.get(repo, {}).get('commit'), 'url': url_of(repo)})
+est['sources'].append({'id': 'all', 'repo': 'all repositories listed in the IaC requests/', 'path': 'git log', 'ref': 'dev', 'commit': None, 'url': url_of('SovereignWebsite__IaC')})
+side = {'agents': [{k: v for k, v in g.items() if k != 'has_session'} for g in agents], 'cells': cells, 'schedules': schedules, 'waiting_on_dinis_all': wait, 'repositories_items': repositories['items']}
 os.makedirs(OUT, exist_ok=True)
 js = json.dumps(est, indent=1, ensure_ascii=False)
 # final guard: nothing on the never list may survive in the output
 for kind_, rx in RULES[:4]:
     if rx.search(js.replace('[left out]', '')):
         m = rx.search(js); print('LEAK GUARD', kind_, m.group(0)[:20], file=sys.stderr)
-open(f'{OUT}/estate.json', 'w').write(js + '\n')
-ex = ['# What was left out of data/estate.json', '', f'Built {est["generated_at"]} by tools/collect.py. Kinds of thing only, never the values. Counts are how many times a rule fired while reading the sources.', '']
+open(f'{OUT}/estate.json', 'w').write(js + '\n'); open(f'{OUT}/agents.json', 'w').write(json.dumps(side, indent=1, ensure_ascii=False) + '\n')
+ex = ['# What was left out of data/estate.json', '', f'Built {est["read_at"]} by tools/collect.py. Kinds of thing only, never the values. Counts are how many times a rule fired while reading the sources.', '']
 for k, n in sorted(excl.items()): ex.append(f'- {k}: {n} left out')
 ex += ['', '## Left out by design (never read into the data set)', '',
        '- login hints and email addresses for accounts; plan tiers and weekly-room figures; session, trigger and environment ids',
@@ -279,4 +356,4 @@ ex += ['', '## Left out by design (never read into the data set)', '',
        '- private persons named in group-of-people sites (artists, CVs, founders, managers, authors, talent): names replaced by "a private person"',
        '- anything under sealed/ folders (encrypted) and any private repository', '']
 open(f'{OUT}/excluded.md', 'w').write('\n'.join(ex))
-print(json.dumps(est['totals'], indent=1)); print('bytes', len(js))
+print(len(js), 'bytes;', {k: (len(v) if hasattr(v,'__len__') else v) for k, v in est.items()})

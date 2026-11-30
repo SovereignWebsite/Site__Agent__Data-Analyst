@@ -1,6 +1,6 @@
 # What was left out of data/estate.json
 
-Built 2026-11-30T01:03:51Z by tools/collect.py. Kinds of thing only, never the values. Counts are how many times a rule fired while reading the sources.
+Built 2026-11-30T01:05Z by tools/collect.py. Kinds of thing only, never the values. Counts are how many times a rule fired while reading the sources.
 
 - connector or credential host name: 1 left out
 - connector or server name: 4 left out
@@ -8,7 +8,7 @@ Built 2026-11-30T01:03:51Z by tools/collect.py. Kinds of thing only, never the v
 - key, fingerprint or vault id: 74 left out
 - key, token or vault key: 2 left out
 - plan tier or usage figure: 9 left out
-- private person name: 17 left out
+- private person name: 8 left out
 - session id or session URL: 103 left out
 - trigger, schedule or environment id: 3 left out
 

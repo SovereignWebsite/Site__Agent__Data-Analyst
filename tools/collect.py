@@ -431,6 +431,10 @@ for ak in (jl(f'{HERE}/asks.json') or {}).get('asks', []):
     if ak.get('duration'):
         sec = total_seconds(jl(f"{SRC}/{ak['duration'][0]}/{ak['duration'][1]}"))
         if sec: ta = f"a {int(sec // 60)}:{int(round(sec % 60)):02d} watch, {re.search(r'/(v[\d.]+)/', ak['duration'][1]).group(1)}"
+    if ak.get('dynamic') == 'abp_summary':
+        pj = jl(f'{SRC}/Site__Agent__ABP/site/factory/dinis-cruz/account-b/policies/policies.json') or {}
+        raw = json.dumps(pj).lower()
+        ak = dict(ak, context=ak['context'] + f" The file holds {len(pj.get('roles', {}))} draft policies (one per agent role) under {len(pj.get('core', {}))} core rules that apply to every agent, plus a media section; it lists {'enforcement modes' if '\"mode' in raw else 'no enforcement modes'}.")
     since = ak['blocks']['since']
     srcids = [S(r, pth) for r, pth in ak['src']]
     out = {'id': ak['id'], 'title': ak['title'], 'kind': ak['kind'], 'what': ak['title'][:119], 'who': ak['blocks']['who'][0] if ak['blocks']['who'] else None,

@@ -6,7 +6,7 @@
    "title": "Account B's draft behaviour policies",
    "kind": "decide",
    "from": "maestro note",
-   "context": "cl-2.abp drafted Agent Behaviour Policies for account B's 22 agents. They are data only.",
+   "context": "cl-2.abp drafted Agent Behaviour Policies for account B; the maestro's note counts 22 agents. They are data only.",
    "why_dinis": "The policies file says none is enforced until you say so, in cl-2.abp's session.",
    "options": [
     {
@@ -47,7 +47,8 @@
     "Site__Agent__Maestro",
     "site/factory/dinis-cruz/account-b/now.md",
     "draft policies for account B"
-   ]
+   ],
+   "dynamic": "abp_summary"
   },
   {
    "id": "agilecells-iac",
@@ -100,7 +101,7 @@
     },
     {
      "choice": "Answer the five questions",
-     "then": "The questions are the name, the language, how far the overnight brief may read, the lengths, and whether the description names its editors; the cell's next version uses your answers."
+     "then": "The cell's next version uses your answers on the name, language, overnight brief reach, lengths and whether editors are named."
     }
    ],
    "recommendation": null,
@@ -147,7 +148,7 @@
    "options": [
     {
      "choice": "Answer section 7's questions",
-     "then": "They are: a real named example policy in chapter 2, whether to show the count of agents with no policy, one agent number or two in the voice, RiskMandate's brand, and the small print wording for the studio credit."
+     "then": "Section 7 asks: a real example policy, the no-policy count, one agent number or two, RiskMandate's brand, the studio credit's wording."
     },
     {
      "choice": "Leave them",
@@ -246,7 +247,11 @@
      "then": "The creative director found v0.4's cover does not pass at phone size; v0.5 uses a redone cover unless you choose otherwise."
     }
    ],
-   "recommendation": null,
+   "recommendation": {
+    "choice": "Use the redone cover for v0.5",
+    "why": "v0.4's cover does not pass at phone size.",
+    "by": "cl-1.creative-director"
+   },
    "blocks": {
     "what": "Higgsfield showreel v0.5.",
     "who": [
@@ -268,6 +273,10 @@
     [
      "Site__Agent__Studio",
      "site/productions/higgsfield-showreel/production.json"
+    ],
+    [
+     "AgileCell__Video__Higgsfield-Showreel",
+     "now.md"
     ],
     [
      "AgileCell__Video__Higgsfield-Showreel",
@@ -335,7 +344,7 @@
    "kind": "decide",
    "from": "maestro note",
    "context": "In factory.c's session: merge Site__Agent__Productions and Site__Agent__Maestro__ChatGPT__1.",
-   "why_dinis": null,
+   "why_dinis": "Only you instruct inside an agent's own session (the start guide, and rule R1 of the draft policies).",
    "options": [
     {
      "choice": "Say merge in cl-3.factory's session",

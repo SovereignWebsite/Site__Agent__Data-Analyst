@@ -314,7 +314,7 @@ pool = sorted([w for w in wait if 'moves.json' not in w['source']['path']], key=
 picked, peracc = [], collections.Counter()
 for w in pool:
     if peracc[w['account']] < 3 and len(picked) < 10: picked.append(w); peracc[w['account']] += 1
-wait10 = [{'what': w['text'][:200], 'who': who.get(w['account']) or w['account'], 'link': url_of(w['source']['repo'], w['source']['path']), 'since': w['since'], 'src': [S(w['source']['repo'])]} for w in picked]
+wait10 = [{'what': w['text'][:200], 'who': who.get(w['account']) or w['account'], 'link': url_of(w['source']['repo'], w['source']['path']), 'since': w['since'], 'current': w['since'] >= (NOW - datetime.timedelta(days=3)).strftime('%Y-%m-%d'), 'src': [S(w['source']['repo'])]} for w in picked]
 ex_list = [{'kind': k, 'count': n} for k, n in sorted(excl.items())]
 est = {'schema': 'estate-debrief/1', 'read_at': READ_AT, 'window': {'from': activity['window']['from'], 'to': activity['window']['to']},
        'sources': [], 'accounts': [account_row(a) for a in accounts],

@@ -1,6 +1,6 @@
 {
  "schema": "estate-debrief/1",
- "read_at": "2026-11-30T01:05Z",
+ "read_at": "2026-11-30T01:06Z",
  "window": {
   "from": "2026-11-23",
   "to": "2026-11-30"
@@ -1818,6 +1818,7 @@
    "who": "b.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/now.md",
    "since": "2026-11-29",
+   "current": true,
    "src": [
     "s1"
    ]
@@ -1827,6 +1828,7 @@
    "who": "b.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/now.md",
    "since": "2026-11-29",
+   "current": true,
    "src": [
     "s1"
    ]
@@ -1836,6 +1838,7 @@
    "who": "b.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/now.md",
    "since": "2026-11-29",
+   "current": true,
    "src": [
     "s1"
    ]
@@ -1845,6 +1848,7 @@
    "who": "c.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-c/restart.md",
    "since": "2026-11-28",
+   "current": true,
    "src": [
     "s1"
    ]
@@ -1854,6 +1858,7 @@
    "who": "c.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-c/restart.md",
    "since": "2026-11-28",
+   "current": true,
    "src": [
     "s1"
    ]
@@ -1863,6 +1868,7 @@
    "who": "c.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-c/restart.md",
    "since": "2026-11-28",
+   "current": true,
    "src": [
     "s1"
    ]
@@ -1872,6 +1878,7 @@
    "who": "a.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-a/agent.json",
    "since": "2026-11-25",
+   "current": false,
    "src": [
     "s1"
    ]
@@ -1881,6 +1888,7 @@
    "who": "a.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-a/agent.json",
    "since": "2026-11-25",
+   "current": false,
    "src": [
     "s1"
    ]
@@ -1890,6 +1898,7 @@
    "who": "a.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-a/agent.json",
    "since": "2026-11-25",
+   "current": false,
    "src": [
     "s1"
    ]
@@ -1899,6 +1908,7 @@
    "who": "f.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-f/now.md",
    "since": "2026-11-25",
+   "current": false,
    "src": [
     "s1"
    ]

@@ -6,16 +6,16 @@
    "title": "Account B's draft behaviour policies",
    "kind": "decide",
    "from": "maestro note",
-   "context": "cl-2.abp drafted Agent Behaviour Policies for account B's 22 agents, deny by default: what is not granted is outside the mandate. They are data only.",
-   "why_dinis": "The policies file says none is enforced until Dinis says so, in cl-2.abp's session.",
+   "context": "cl-2.abp drafted Agent Behaviour Policies for account B's 22 agents. They are data only.",
+   "why_dinis": "The policies file says none is enforced until you say so, in cl-2.abp's session.",
    "options": [
     {
      "choice": "Say which policies to enforce, and in which mode",
-     "then": "Those policies are enforced; the rest stay draft."
+     "then": "Our reading: those policies are enforced and the rest stay drafts."
     },
     {
      "choice": "Leave them as drafts",
-     "then": "None is enforced (deny by default as drafted)."
+     "then": "None is enforced; they stay drafts."
     }
    ],
    "recommendation": null,
@@ -92,7 +92,7 @@
    "kind": "watch and sign",
    "from": "studio pipeline",
    "context": "A mock-up of the PrompTugal.news newsreel: the latest story, the weather for Portugal and London, and an overnight brief, read by synthetic presenters drawn by code with a voice made by AI. v0.4 is landscape, v0.5 the portrait cut.",
-   "why_dinis": "Nothing is posted or published to any channel before Dinis approves the exact version; the overnight block is a personal brief for him.",
+   "why_dinis": "Nothing is posted or published to any channel before you approve the exact version; the overnight block is a personal brief for you.",
    "options": [
     {
      "choice": "Sign the exact version",
@@ -100,7 +100,7 @@
     },
     {
      "choice": "Answer the five questions",
-     "then": "The cell builds the next version from your answers: the name, the language, how far the overnight brief may read, the lengths, and whether the description names its editors."
+     "then": "The questions are the name, the language, how far the overnight brief may read, the lengths, and whether the description names its editors; the cell's next version uses your answers."
     }
    ],
    "recommendation": null,
@@ -143,7 +143,7 @@
    "kind": "send notes",
    "from": "studio pipeline",
    "context": "A film for RiskMandate on Agent Behaviour Policies, from one agent to hundreds. The treatment v0.3 is written; nothing is built or approved yet.",
-   "why_dinis": "The treatment says Dinis Cruz decides; section 7 lists what is still his.",
+   "why_dinis": "The treatment says you decide; section 7 lists what is still yours.",
    "options": [
     {
      "choice": "Answer section 7's questions",
@@ -151,7 +151,7 @@
     },
     {
      "choice": "Leave them",
-     "then": "The film keeps illustrative tiles and only the marks in chapter 6; the treatment says nothing is built yet."
+     "then": "Our reading: the film keeps illustrative tiles and only the marks in chapter 6; the treatment says nothing is built yet."
     }
    ],
    "recommendation": {
@@ -195,11 +195,11 @@
    "kind": "start work",
    "from": "studio pipeline",
    "context": "Three films sit at the brief stage: 'You think this was made by AI. Not one frame of it was.' (not-an-ai-video), 'A CRM to run Agile Cells' (crm-for-cells) and 'Lock the workflow in code' (locked-in-code). Each has a brief and borrows the journalist and design.c.",
-   "why_dinis": "Each lists its lead as waiting for Dinis's word to conductor.c.",
+   "why_dinis": "Each lists its lead as waiting for your word to cl-3.conductor.",
    "options": [
     {
      "choice": "Give the word in cl-3.conductor's session",
-     "then": "cl-3.conductor starts the film cells."
+     "then": "Our reading: cl-3.conductor starts the film cells."
     },
     {
      "choice": "Say whether one lead makes both the CRM and locked-in-code films",
@@ -234,16 +234,16 @@
    "title": "Higgsfield showreel v0.4",
    "kind": "watch and sign",
    "from": "studio pipeline",
-   "context": "What one AI media service made for us in a day and what our code did with it: it gives cheap, good stills that our code can frame, light and move, but its clips are not yet worth what they cost.",
+   "context": "What one AI media service made for the studio in a day, and what its code did with it. The film finds the service gives cheap, good stills that code can frame, light and move, but its clips are not yet worth what they cost.",
    "why_dinis": null,
    "options": [
     {
      "choice": "Watch v0.4, then decide whether the two internal infographic tests (SR-02, SR-16) may be shown",
-     "then": "They stay out of the film unless you allow them."
+     "then": "Our reading: they stay out of the film unless you allow them."
     },
     {
      "choice": "Choose a cover",
-     "then": "The creative director found v0.4's cover does not pass at phone size, so v0.5 uses a redone cover unless Dinis chooses otherwise."
+     "then": "The creative director found v0.4's cover does not pass at phone size; v0.5 uses a redone cover unless you choose otherwise."
     }
    ],
    "recommendation": null,
@@ -285,8 +285,8 @@
    "title": "SSC folk heritage: two films",
    "kind": "watch and sign",
    "from": "production office",
-   "context": "Two films for the Seven Sisters Conservatoire: film 1 (v0.5, OpenRouter voice, 95 s) and film 2, the making-of (v0.2, 104 s).",
-   "why_dinis": "The cell says both wait for Dinis Cruz; the 95 s length (over 90) is for him.",
+   "context": "Two films made by the Studio's agents, not by the conservatoire, for the Seven Sisters Conservatoire: film 1 (v0.5, a new AI voice, 95 s) and film 2, the making-of (v0.2, 104 s).",
+   "why_dinis": "The cell says both wait for you; the 95 s length (over 90) is yours to decide.",
    "options": [
     {
      "choice": "Watch and sign the exact versions",
@@ -294,7 +294,7 @@
     },
     {
      "choice": "Ask for changes",
-     "then": "The cell revises and re-renders; it has already revoiced v0.4 and retimed v0.5 since the last version."
+     "then": "Our reading: the cell revises and re-renders, as it has since the last version."
     }
    ],
    "recommendation": null,
@@ -335,7 +335,7 @@
    "options": [
     {
      "choice": "Say merge in cl-3.factory's session",
-     "then": "The two repositories are merged."
+     "then": "Our reading: the two repositories are merged."
     }
    ],
    "recommendation": null,
@@ -367,8 +367,8 @@
    "title": "How we publish v0.4",
    "kind": "watch and sign",
    "from": "studio pipeline",
-   "context": "How this studio publishes its films: an Agile Cell at work, drawn in the browser with a voice made by AI. v0.4 has the cover and hook he asked for, and an article.",
-   "why_dinis": "The studio's status note: waiting for Dinis Cruz to watch and approve; nothing is published.",
+   "context": "How this studio publishes its films: an Agile Cell at work, drawn in the browser with a voice made by AI. v0.4 has the cover and hook you asked for, and an article.",
+   "why_dinis": "The studio's status note: waiting for you to watch and approve; nothing is published.",
    "options": [
     {
      "choice": "Sign the exact version",
@@ -376,7 +376,7 @@
     },
     {
      "choice": "Ask for changes",
-     "then": "A new version follows, as v0.4 did from his notes on v0.3."
+     "then": "Our reading: a new version follows, as v0.4 did from your notes on v0.3."
     }
    ],
    "recommendation": null,
@@ -415,7 +415,7 @@
    "kind": "give access",
    "from": "maestro note",
    "context": "cl-2.instagram's classifier refused to run its signing setup in Site__Agent__Instagram, so it cannot make its key or its first commit.",
-   "why_dinis": "Only Dinis instructs inside an agent's own session (the start guide).",
+   "why_dinis": "Only you instruct inside an agent's own session (the start guide).",
    "options": [
     {
      "choice": "Say yes in its session to run the signing setup",

@@ -430,7 +430,7 @@ for ak in (jl(f'{HERE}/asks.json') or {}).get('asks', []):
     ta = None
     if ak.get('duration'):
         sec = total_seconds(jl(f"{SRC}/{ak['duration'][0]}/{ak['duration'][1]}"))
-        if sec: ta = f"a {int(sec // 60)}:{int(round(sec % 60)):02d} watch ({int(round(sec))} s)"
+        if sec: ta = f"a {int(sec // 60)}:{int(round(sec % 60)):02d} watch, {re.search(r'/(v[\d.]+)/', ak['duration'][1]).group(1)}"
     since = ak['blocks']['since']
     srcids = [S(r, pth) for r, pth in ak['src']]
     out = {'id': ak['id'], 'title': ak['title'], 'kind': ak['kind'], 'what': ak['title'][:119], 'who': ak['blocks']['who'][0] if ak['blocks']['who'] else None,
@@ -461,7 +461,7 @@ est = {'schema': 'estate-debrief/1', 'read_at': READ_AT, 'window': {'from': acti
                     'top_agents': [{'agent': x['agent'], 'commits': x['commits']} for x in activity['per_agent_top'][:10]],
                     'by_account_per_day': activity['per_account_per_day'], 'total_commits': activity['total_commits'], 'repos_active': activity['repos_active'],
                     'note': 'git log of each repository clone; commits without an Agent: trailer (' + str(activity['commits_without_agent_trailer']) + ') count in days and repos but not in agents. Branches: default branch only.', 'src': ['all']},
-       'waiting_on_dinis': wait10, 'waiting_order': 'ordered by what each answer unblocks, most first (counts taken from what each source names: agents, films, questions or repositories); ties newest first', 'waiting_dropped_as_answered_or_unreachable': dropped_asks, 'excluded': ex_list}
+       'waiting_on_dinis': wait10, 'waiting_order': 'ordered by how many things each answer names as waiting, not by priority (counts taken from what each source names: agents, films, questions or repositories); ties newest first', 'waiting_dropped_as_answered_or_unreachable': dropped_asks, 'excluded': ex_list}
 for (repo, path), i in sorted(sid.items(), key=lambda t: t[1]):
     real_path = path and '*' not in path
     c = sh(['git', 'log', '-1', '--format=%h', '--', path], cwd=f'{SRC}/{repo}').strip() if real_path else ''

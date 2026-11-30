@@ -332,7 +332,7 @@ def account_row(a):
     if cell_acc.get(i): hl.append({'text': f"leads {cell_acc[i]} cell{'s' if cell_acc[i] > 1 else ''}", 'src': [S('SovereignWebsite__IaC', 'requests/')]})
     if a['schedule_count']: hl.append({'text': f"{a['schedule_count']} wake schedule{'s' if a['schedule_count'] > 1 else ''} written in its areas", 'src': [S('Site__Agent__Maestro', MA)]})
     if a.get('status') and len(hl) < 3: hl.append({'text': f"status as written by the maestros: {a['status']}", 'src': [S('Site__Agent__Maestro', 'site/accounts/accounts.json')]})
-    return {'id': i, 'label': f"Account {a['was']}" if a.get('was') else i, 'platform': a['platform'], 'role': ROLE_FAMILIES.get(a['id'], 'Not yet described at family level'), 'maestro': fullnames(a['maestro'] or ''),
+    return {'id': i, 'label': f"Account {a['was']}" if a.get('was') else i, 'platform': a['platform'], 'role': ROLE_FAMILIES.get(a['id'], 'Not yet described at family level'), 'maestro': (fullnames(a['maestro']) if a['maestro'] and a['maestro'] != 'none' else None),
             'agents': len(mine), 'cells': cell_acc.get(i, 0), 'sessions': sum(1 for g in mine if g['has_session']),
             'schedules': a['schedule_count'], 'last_heartbeat': hb.get('at') if i == hb.get('account') else None,
             'highlights': hl[:3], 'src': [S('Site__Agent__Maestro', 'site/accounts/accounts.json')]}

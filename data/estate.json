@@ -1,6 +1,6 @@
 {
  "schema": "estate-debrief/1",
- "read_at": "2026-11-30T04:51Z",
+ "read_at": "2026-11-30T14:19Z",
  "window": {
   "from": "2026-11-23",
   "to": "2026-11-30"
@@ -9,13 +9,21 @@
   {
    "id": "s1",
    "repo": "SovereignWebsite/Site__Agent__Maestro",
-   "path": "site/factory/dinis-cruz/account-b/now.md",
+   "path": "site/factory/dinis-cruz/account-b/agent.json",
    "ref": "dev",
-   "commit": "e358464",
-   "url": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/now.md"
+   "commit": "fe2107a",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/agent.json"
   },
   {
    "id": "s10",
+   "repo": "SovereignWebsite/AgileCell__Video__Newsreel",
+   "path": "docs/brief.md",
+   "ref": "dev",
+   "commit": "58ed56c",
+   "url": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/brief.md"
+  },
+  {
+   "id": "s11",
    "repo": "SovereignWebsite/Site__Agent__Studio",
    "path": "site/productions/abp-film/treatment.md",
    "ref": "dev",
@@ -23,7 +31,7 @@
    "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/abp-film/treatment.md"
   },
   {
-   "id": "s11",
+   "id": "s12",
    "repo": "SovereignWebsite/AgileCell__Video__ABP-Explainer",
    "path": "now.md",
    "ref": "dev",
@@ -31,7 +39,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__ABP-Explainer/blob/dev/now.md"
   },
   {
-   "id": "s12",
+   "id": "s13",
    "repo": "SovereignWebsite/Site__Agent__Studio",
    "path": "site/productions/higgsfield-showreel/production.json",
    "ref": "dev",
@@ -39,7 +47,7 @@
    "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/higgsfield-showreel/production.json"
   },
   {
-   "id": "s13",
+   "id": "s14",
    "repo": "SovereignWebsite/AgileCell__Video__Higgsfield-Showreel",
    "path": "now.md",
    "ref": "dev",
@@ -47,15 +55,15 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Higgsfield-Showreel/blob/dev/now.md"
   },
   {
-   "id": "s14",
+   "id": "s15",
    "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
    "path": "now.md",
    "ref": "dev",
-   "commit": "e54cec5",
+   "commit": "1b433bb",
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage/blob/dev/now.md"
   },
   {
-   "id": "s15",
+   "id": "s16",
    "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
    "path": "film/brief.md",
    "ref": "dev",
@@ -63,7 +71,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage/blob/dev/film/brief.md"
   },
   {
-   "id": "s16",
+   "id": "s17",
    "repo": "SovereignWebsite/Site__Agent__Studio",
    "path": "site/productions/social-posting/production.json",
    "ref": "dev",
@@ -71,7 +79,7 @@
    "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/social-posting/production.json"
   },
   {
-   "id": "s17",
+   "id": "s18",
    "repo": "SovereignWebsite/Site__Agent__Data-Analyst",
    "path": "START.md",
    "ref": "dev",
@@ -79,20 +87,12 @@
    "url": "https://github.com/SovereignWebsite/Site__Agent__Data-Analyst/blob/dev/START.md"
   },
   {
-   "id": "s18",
+   "id": "s19",
    "repo": "SovereignWebsite/Site__Agent__Maestro",
    "path": "site/factory/**/agent.json",
    "ref": "dev",
-   "commit": "0cd436f",
+   "commit": "bba20c5",
    "url": "https://github.com/SovereignWebsite/Site__Agent__Maestro/tree/dev/site/factory/**/agent.json"
-  },
-  {
-   "id": "s19",
-   "repo": "SovereignWebsite/SovereignWebsite__IaC",
-   "path": "requests/",
-   "ref": "dev",
-   "commit": "6ae9012",
-   "url": "https://github.com/SovereignWebsite/SovereignWebsite__IaC/tree/dev/requests/"
   },
   {
    "id": "s2",
@@ -104,14 +104,22 @@
   },
   {
    "id": "s20",
-   "repo": "SovereignWebsite/Site__Agent__Maestro",
-   "path": "site/accounts/accounts.json",
+   "repo": "SovereignWebsite/SovereignWebsite__IaC",
+   "path": "requests/",
    "ref": "dev",
-   "commit": "6a99608",
-   "url": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/accounts/accounts.json"
+   "commit": "6ae9012",
+   "url": "https://github.com/SovereignWebsite/SovereignWebsite__IaC/tree/dev/requests/"
   },
   {
    "id": "s21",
+   "repo": "SovereignWebsite/Site__Agent__Maestro",
+   "path": "site/accounts/accounts.json",
+   "ref": "dev",
+   "commit": "3045a48",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/accounts/accounts.json"
+  },
+  {
+   "id": "s22",
    "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
    "path": "cell.json",
    "ref": "dev",
@@ -119,7 +127,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Studio__Production-Office/blob/dev/cell.json"
   },
   {
-   "id": "s22",
+   "id": "s23",
    "repo": "SovereignWebsite/AgileCell__Video__ABP-Explainer",
    "path": "cell.json",
    "ref": "dev",
@@ -127,7 +135,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__ABP-Explainer/blob/dev/cell.json"
   },
   {
-   "id": "s23",
+   "id": "s24",
    "repo": "SovereignWebsite/AgileCell__Video__AWS-Debrief-01",
    "path": "cell.json",
    "ref": "dev",
@@ -135,7 +143,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__AWS-Debrief-01/blob/dev/cell.json"
   },
   {
-   "id": "s24",
+   "id": "s25",
    "repo": "SovereignWebsite/AgileCell__Video__Agile-Cells",
    "path": "cell.json",
    "ref": "dev",
@@ -143,7 +151,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Agile-Cells/blob/dev/cell.json"
   },
   {
-   "id": "s25",
+   "id": "s26",
    "repo": "SovereignWebsite/AgileCell__Video__Agile-History",
    "path": "cell.json",
    "ref": "dev",
@@ -151,7 +159,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Agile-History/blob/dev/cell.json"
   },
   {
-   "id": "s26",
+   "id": "s27",
    "repo": "SovereignWebsite/AgileCell__Video__Build-Not-Run",
    "path": "cell.json",
    "ref": "dev",
@@ -159,7 +167,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Build-Not-Run/blob/dev/cell.json"
   },
   {
-   "id": "s27",
+   "id": "s28",
    "repo": "SovereignWebsite/AgileCell__Video__CRM",
    "path": "cell.json",
    "ref": "dev",
@@ -167,15 +175,23 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__CRM/blob/dev/cell.json"
   },
   {
-   "id": "s28",
+   "id": "s29",
    "repo": "SovereignWebsite/AgileCell__Video__Estate-Debrief",
    "path": "cell.json",
    "ref": "dev",
-   "commit": "eca0503",
+   "commit": "9243cf9",
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Estate-Debrief/blob/dev/cell.json"
   },
   {
-   "id": "s29",
+   "id": "s3",
+   "repo": "SovereignWebsite/Site__Agent__Studio",
+   "path": "site/productions/pipeline.json",
+   "ref": "dev",
+   "commit": "8c0034a",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/pipeline.json"
+  },
+  {
+   "id": "s30",
    "repo": "SovereignWebsite/AgileCell__Video__Higgsfield-Showreel",
    "path": "cell.json",
    "ref": "dev",
@@ -183,15 +199,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Higgsfield-Showreel/blob/dev/cell.json"
   },
   {
-   "id": "s3",
-   "repo": "SovereignWebsite/Site__Agent__Studio",
-   "path": "site/productions/pipeline.json",
-   "ref": "dev",
-   "commit": "051ee1f",
-   "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/pipeline.json"
-  },
-  {
-   "id": "s30",
+   "id": "s31",
    "repo": "SovereignWebsite/AgileCell__Video__How-We-Publish",
    "path": "cell.json",
    "ref": "dev",
@@ -199,7 +207,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__How-We-Publish/blob/dev/cell.json"
   },
   {
-   "id": "s31",
+   "id": "s32",
    "repo": "SovereignWebsite/AgileCell__Video__Newsreel",
    "path": "cell.json",
    "ref": "dev",
@@ -207,7 +215,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/cell.json"
   },
   {
-   "id": "s32",
+   "id": "s33",
    "repo": "SovereignWebsite/AgileCell__Video__SGit",
    "path": "cell.json",
    "ref": "dev",
@@ -215,7 +223,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__SGit/blob/dev/cell.json"
   },
   {
-   "id": "s33",
+   "id": "s34",
    "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
    "path": "cell.json",
    "ref": "dev",
@@ -223,7 +231,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage/blob/dev/cell.json"
   },
   {
-   "id": "s34",
+   "id": "s35",
    "repo": "SovereignWebsite/AgileCell__Video__Session-Refresh",
    "path": "cell.json",
    "ref": "dev",
@@ -231,7 +239,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Session-Refresh/blob/dev/cell.json"
   },
   {
-   "id": "s35",
+   "id": "s36",
    "repo": "SovereignWebsite/AgileCell__Video__Sovereign-Creation",
    "path": "cell.json",
    "ref": "dev",
@@ -239,7 +247,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/cell.json"
   },
   {
-   "id": "s36",
+   "id": "s37",
    "repo": "SovereignWebsite/AgileCell__Video__Web-Summit-Galaxy",
    "path": "cell.json",
    "ref": "dev",
@@ -247,7 +255,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Web-Summit-Galaxy/blob/dev/cell.json"
   },
   {
-   "id": "s37",
+   "id": "s38",
    "repo": "SovereignWebsite/SovereignWebsite__IaC",
    "path": "org/repos.json",
    "ref": "dev",
@@ -259,11 +267,19 @@
    "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
    "path": "slate.json",
    "ref": "dev",
-   "commit": "752d19a",
+   "commit": "55f5d05",
    "url": "https://github.com/SovereignWebsite/AgileCell__Studio__Production-Office/blob/dev/slate.json"
   },
   {
    "id": "s5",
+   "repo": "SovereignWebsite/Site__Agent__Maestro",
+   "path": "site/factory/dinis-cruz/account-b/now.md",
+   "ref": "dev",
+   "commit": "e358464",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/now.md"
+  },
+  {
+   "id": "s6",
    "repo": "SovereignWebsite/Site__Agent__ABP",
    "path": "site/factory/dinis-cruz/account-b/policies/policies.json",
    "ref": "dev",
@@ -271,7 +287,7 @@
    "url": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-b/policies/policies.json"
   },
   {
-   "id": "s6",
+   "id": "s7",
    "repo": "SovereignWebsite/Site__Agent__ABP",
    "path": "site/factory/dinis-cruz/account-b/policies/README.md",
    "ref": "dev",
@@ -279,7 +295,7 @@
    "url": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-b/policies/README.md"
   },
   {
-   "id": "s7",
+   "id": "s8",
    "repo": "SovereignWebsite/Site__Agent__ABP",
    "path": "site/factory/dinis-cruz/account-b/now.md",
    "ref": "dev",
@@ -287,20 +303,12 @@
    "url": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-b/now.md"
   },
   {
-   "id": "s8",
+   "id": "s9",
    "repo": "SovereignWebsite/Site__Agent__Studio",
    "path": "site/productions/newsreel/production.json",
    "ref": "dev",
-   "commit": "8d1f35d",
+   "commit": "d251505",
    "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/newsreel/production.json"
-  },
-  {
-   "id": "s9",
-   "repo": "SovereignWebsite/AgileCell__Video__Newsreel",
-   "path": "docs/brief.md",
-   "ref": "dev",
-   "commit": "58ed56c",
-   "url": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/docs/brief.md"
   },
   {
    "id": "all",
@@ -327,11 +335,11 @@
     {
      "text": "20 agents with their own areas, most in the Design team",
      "src": [
-      "s18"
+      "s19"
      ]
     },
     {
-     "text": "869 commits signed by its agents in the last 7 days",
+     "text": "875 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -339,12 +347,12 @@
     {
      "text": "leads 3 cells",
      "src": [
-      "s19"
+      "s20"
      ]
     }
    ],
    "src": [
-    "s20"
+    "s21"
    ]
   },
   {
@@ -362,11 +370,11 @@
     {
      "text": "27 agents with their own areas, most in the Customer and tool sites team",
      "src": [
-      "s18"
+      "s19"
      ]
     },
     {
-     "text": "1588 commits signed by its agents in the last 7 days",
+     "text": "1509 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -374,12 +382,12 @@
     {
      "text": "status as written by the maestros: running",
      "src": [
-      "s20"
+      "s21"
      ]
     }
    ],
    "src": [
-    "s20"
+    "s21"
    ]
   },
   {
@@ -397,11 +405,11 @@
     {
      "text": "7 agents with their own areas, most in the Crm team",
      "src": [
-      "s18"
+      "s19"
      ]
     },
     {
-     "text": "1005 commits signed by its agents in the last 7 days",
+     "text": "1081 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -409,12 +417,12 @@
     {
      "text": "leads 13 cells",
      "src": [
-      "s19"
+      "s20"
      ]
     }
    ],
    "src": [
-    "s20"
+    "s21"
    ]
   },
   {
@@ -432,11 +440,11 @@
     {
      "text": "6 agents with their own areas, most in the Cartographer team",
      "src": [
-      "s18"
+      "s19"
      ]
     },
     {
-     "text": "95 commits signed by its agents in the last 7 days",
+     "text": "86 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -444,12 +452,12 @@
     {
      "text": "1 wake schedule written in its areas",
      "src": [
-      "s18"
+      "s19"
      ]
     }
    ],
    "src": [
-    "s20"
+    "s21"
    ]
   },
   {
@@ -467,12 +475,12 @@
     {
      "text": "status as written by the maestros: homes requested",
      "src": [
-      "s20"
+      "s21"
      ]
     }
    ],
    "src": [
-    "s20"
+    "s21"
    ]
   },
   {
@@ -490,11 +498,11 @@
     {
      "text": "14 agents with their own areas, most in the Conductor team",
      "src": [
-      "s18"
+      "s19"
      ]
     },
     {
-     "text": "544 commits signed by its agents in the last 7 days",
+     "text": "569 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -502,12 +510,12 @@
     {
      "text": "3 wake schedules written in its areas",
      "src": [
-      "s18"
+      "s19"
      ]
     }
    ],
    "src": [
-    "s20"
+    "s21"
    ]
   },
   {
@@ -525,12 +533,12 @@
     {
      "text": "status as written by the maestros: not in the swarm",
      "src": [
-      "s20"
+      "s21"
      ]
     }
    ],
    "src": [
-    "s20"
+    "s21"
    ]
   },
   {
@@ -548,12 +556,12 @@
     {
      "text": "status as written by the maestros: ready to start (START.md)",
      "src": [
-      "s20"
+      "s21"
      ]
     }
    ],
    "src": [
-    "s20"
+    "s21"
    ]
   },
   {
@@ -571,12 +579,12 @@
     {
      "text": "status as written by the maestros: needs a nudge in its chat to take a turn",
      "src": [
-      "s20"
+      "s21"
      ]
     }
    ],
    "src": [
-    "s20"
+    "s21"
    ]
   },
   {
@@ -594,12 +602,12 @@
     {
      "text": "status as written by the maestros: as needed",
      "src": [
-      "s20"
+      "s21"
      ]
     }
    ],
    "src": [
-    "s20"
+    "s21"
    ]
   },
   {
@@ -617,12 +625,12 @@
     {
      "text": "status as written by the maestros: none",
      "src": [
-      "s20"
+      "s21"
      ]
     }
    ],
    "src": [
-    "s20"
+    "s21"
    ]
   }
  ],
@@ -639,7 +647,7 @@
    "films": [],
    "phase": "forming",
    "src": [
-    "s21"
+    "s22"
    ]
   },
   {
@@ -654,7 +662,7 @@
    "films": [],
    "phase": "forming",
    "src": [
-    "s22"
+    "s23"
    ]
   },
   {
@@ -675,7 +683,7 @@
    ],
    "phase": "active",
    "src": [
-    "s23"
+    "s24"
    ]
   },
   {
@@ -721,7 +729,7 @@
    ],
    "phase": "finished",
    "src": [
-    "s24"
+    "s25"
    ]
   },
   {
@@ -767,7 +775,7 @@
    ],
    "phase": "finished",
    "src": [
-    "s25"
+    "s26"
    ]
   },
   {
@@ -803,7 +811,7 @@
    ],
    "phase": "finished",
    "src": [
-    "s26"
+    "s27"
    ]
   },
   {
@@ -818,7 +826,7 @@
    "films": [],
    "phase": "forming",
    "src": [
-    "s27"
+    "s28"
    ]
   },
   {
@@ -864,12 +872,27 @@
     {
      "title": "Estate debrief",
      "version": "v0.7",
-     "status": "in review, for Dinis"
+     "status": "superseded by v0.8"
+    },
+    {
+     "title": "Estate debrief",
+     "version": "v0.8",
+     "status": "superseded by v0.9"
+    },
+    {
+     "title": "Estate debrief",
+     "version": "v0.9",
+     "status": "superseded by v0.10"
+    },
+    {
+     "title": "Estate debrief",
+     "version": "v0.10",
+     "status": "in review: the visual version, from Dinis's note on v0.9"
     }
    ],
    "phase": "active",
    "src": [
-    "s28"
+    "s29"
    ]
   },
   {
@@ -905,7 +928,7 @@
    ],
    "phase": "active",
    "src": [
-    "s29"
+    "s30"
    ]
   },
   {
@@ -920,7 +943,7 @@
    "films": [],
    "phase": "forming",
    "src": [
-    "s30"
+    "s31"
    ]
   },
   {
@@ -957,11 +980,26 @@
      "title": "Newsreel",
      "version": "v0.5",
      "status": "review"
+    },
+    {
+     "title": "Newsreel",
+     "version": "v1.0",
+     "status": "review"
+    },
+    {
+     "title": "Newsreel",
+     "version": "v1.1",
+     "status": "review"
+    },
+    {
+     "title": "Newsreel",
+     "version": "v1.2",
+     "status": "review"
     }
    ],
    "phase": "active",
    "src": [
-    "s31"
+    "s32"
    ]
   },
   {
@@ -976,7 +1014,7 @@
    "films": [],
    "phase": "forming",
    "src": [
-    "s32"
+    "s33"
    ]
   },
   {
@@ -1007,7 +1045,7 @@
    ],
    "phase": "active",
    "src": [
-    "s33"
+    "s34"
    ]
   },
   {
@@ -1063,7 +1101,7 @@
    ],
    "phase": "finished",
    "src": [
-    "s34"
+    "s35"
    ]
   },
   {
@@ -1124,7 +1162,7 @@
    ],
    "phase": "active",
    "src": [
-    "s35"
+    "s36"
    ]
   },
   {
@@ -1145,7 +1183,7 @@
    ],
    "phase": "dormant",
    "src": [
-    "s36"
+    "s37"
    ]
   }
  ],
@@ -1409,7 +1447,7 @@
   ],
   "note": "Agents with an agent.json in a public area, placeholders excluded; team is the seat repository; role text as written is in data/agents.json. Seats of customer and tool sites are folded into one team; counts and families only, no names.",
   "src": [
-   "s18"
+   "s19"
   ]
  },
  "sessions": {
@@ -1479,7 +1517,7 @@
   ],
   "how_counted": "one session per agent area that names a session; written by the agents, not read from Claude, so a session that stopped without updating its area still counts",
   "src": [
-   "s18"
+   "s19"
   ]
  },
  "schedules": {
@@ -1522,7 +1560,7 @@
   ],
   "how_counted": "wake or wakes fields in agents' own areas; none or disabled counted under \"off or not set\"; ids removed; accounts where agents write no wake show 0",
   "src": [
-   "s18"
+   "s19"
   ]
  },
  "repositories": {
@@ -1571,15 +1609,15 @@
    "cells": 16
   },
   "src": [
-   "s19",
-   "s37"
+   "s20",
+   "s38"
   ]
  },
  "activity": {
   "days": [
    {
     "date": "2026-11-23",
-    "commits": 651,
+    "commits": 450,
     "cells_started": 0,
     "film_versions": 0
    },
@@ -1621,100 +1659,100 @@
    },
    {
     "date": "2026-11-30",
-    "commits": 279,
+    "commits": 570,
     "cells_started": 1,
-    "film_versions": 0
+    "film_versions": 8
    }
   ],
   "top_repos": [
    {
     "repo": "Site__Agent__Studio",
-    "commits": 625
+    "commits": 808
    },
    {
     "repo": "Site__Agent__Maestro",
-    "commits": 457
+    "commits": 463
    },
    {
     "repo": "SovereignWebsite__IaC",
-    "commits": 368
+    "commits": 333
    },
    {
     "repo": "Site__Agent__Decisions",
-    "commits": 313
+    "commits": 330
    },
    {
     "repo": "Site__Agent__Design",
-    "commits": 282
+    "commits": 247
    },
    {
     "repo": "Site__Agent__Maestro__Claude__6",
-    "commits": 230
+    "commits": 236
+   },
+   {
+    "repo": "AgileCell__Video__Sovereign-Creation",
+    "commits": 130
    },
    {
     "repo": "Site__Agent__CRM",
     "commits": 130
    },
    {
-    "repo": "AgileCell__Video__Sovereign-Creation",
-    "commits": 126
-   },
-   {
-    "repo": "Site__Platform__AWS",
-    "commits": 126
+    "repo": "Site__Agent__Security",
+    "commits": 99
    },
    {
     "repo": "Site__Platform__Instagram",
-    "commits": 111
+    "commits": 97
    }
   ],
   "top_agents": [
    {
     "agent": "maestro.b",
-    "commits": 285
+    "commits": 290
    },
    {
     "agent": "cl-6.maestro",
-    "commits": 226
+    "commits": 232
    },
    {
     "agent": "decisions.b",
-    "commits": 209
+    "commits": 208
    },
    {
     "agent": "c.productions",
-    "commits": 166
+    "commits": 175
    },
    {
     "agent": "cl-6.decisions",
-    "commits": 129
-   },
-   {
-    "agent": "design.b.rounds",
-    "commits": 129
-   },
-   {
-    "agent": "startups.b",
-    "commits": 124
-   },
-   {
-    "agent": "conductor.b",
-    "commits": 122
+    "commits": 146
    },
    {
     "agent": "suno.b",
-    "commits": 113
+    "commits": 116
+   },
+   {
+    "agent": "conductor.b",
+    "commits": 109
+   },
+   {
+    "agent": "c.newsreel",
+    "commits": 108
+   },
+   {
+    "agent": "design.b.rounds",
+    "commits": 104
    },
    {
     "agent": "sites.b",
-    "commits": 102
+    "commits": 98
    }
   ],
   "by_account_per_day": {
    "cl-1": [
     {
      "date": "2026-11-23",
-     "commits": 86
+     "commits": 56
     },
     {
      "date": "2026-11-24",
@@ -1742,13 +1780,13 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 243
+     "commits": 279
     }
    ],
    "cl-2": [
     {
      "date": "2026-11-23",
-     "commits": 419
+     "commits": 326
     },
     {
      "date": "2026-11-24",
@@ -1776,13 +1814,13 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 23
+     "commits": 37
     }
    ],
    "cl-3": [
     {
      "date": "2026-11-23",
-     "commits": 117
+     "commits": 49
     },
     {
      "date": "2026-11-24",
@@ -1810,13 +1848,13 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 3
+     "commits": 147
     }
    ],
    "cl-4": [
     {
      "date": "2026-11-23",
-     "commits": 19
+     "commits": 9
     },
     {
      "date": "2026-11-24",
@@ -1844,7 +1882,7 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 0
+     "commits": 1
     }
    ],
    "cl-6": [
@@ -1878,7 +1916,7 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 5
+     "commits": 30
     }
    ],
    "unknown": [
@@ -1912,13 +1950,13 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 0
+     "commits": 58
     }
    ]
   },
-  "total_commits": 4818,
+  "total_commits": 4908,
   "repos_active": 159,
-  "note": "git log of each repository clone; commits without an Agent: trailer (666) count in days and repos but not in agents. Branches: default branch only.",
+  "note": "git log of each repository clone; commits without an Agent: trailer (679) count in days and repos but not in agents. Branches: default branch only.",
   "src": [
    "all"
   ]
@@ -1936,15 +1974,21 @@
    "options": [
     {
      "choice": "Say which of the policies to enforce",
-     "then": "Our reading: those are enforced and the rest stay drafts. The file defines no modes yet."
+     "then": "Our reading: those are enforced and the rest stay drafts. The file defines no modes yet.",
+     "short": "Those policies are enforced; the rest stay drafts",
+     "reading": true
     },
     {
      "choice": "Ask cl-2.abp to define enforcement modes first",
-     "then": "Our reading: nothing is enforced until modes exist. The maestro's note asks 'in which mode', but no file defines any."
+     "then": "Our reading: nothing is enforced until modes exist. The maestro's note asks 'in which mode', but no file defines any.",
+     "short": "Nothing enforced until modes exist",
+     "reading": true
     },
     {
      "choice": "Leave them as drafts",
-     "then": "None is enforced; they stay drafts."
+     "then": "None is enforced; they stay drafts.",
+     "short": "None enforced; they stay drafts",
+     "reading": false
     }
    ],
    "recommendation": null,
@@ -1963,10 +2007,10 @@
    "current": true,
    "note": null,
    "src": [
-    "s1",
     "s5",
     "s6",
-    "s7"
+    "s7",
+    "s8"
    ]
   },
   {
@@ -1981,11 +2025,15 @@
    "options": [
     {
      "choice": "Sign the exact version",
-     "then": "Record it if you want it; a public cut will leave the overnight brief out."
+     "then": "Record it if you want it; a public cut will leave the overnight brief out.",
+     "short": "Record it; public cut omits overnight brief",
+     "reading": false
     },
     {
      "choice": "Answer the five questions",
-     "then": "The cell's next version uses your answers on the name, language, overnight brief reach, lengths and whether editors are named."
+     "then": "The cell's next version uses your answers on the name, language, overnight brief reach, lengths and whether editors are named.",
+     "short": "Next version uses your answers",
+     "reading": false
     }
    ],
    "recommendation": null,
@@ -2005,8 +2053,8 @@
    "note": null,
    "src": [
     "s3",
-    "s8",
-    "s9"
+    "s9",
+    "s10"
    ]
   },
   {
@@ -2021,11 +2069,15 @@
    "options": [
     {
      "choice": "Answer section 7's questions",
-     "then": "Section 7 asks: a real example policy, the no-policy count, one agent number or two, RiskMandate's brand, the studio credit's wording."
+     "then": "Section 7 asks: a real example policy, the no-policy count, one agent number or two, RiskMandate's brand, the studio credit's wording.",
+     "short": "Five questions: policy, count, numbers, brand, credit",
+     "reading": false
     },
     {
      "choice": "Leave them",
-     "then": "Our reading: the film keeps illustrative tiles and only the marks in chapter 6; the treatment says nothing is built yet."
+     "then": "Our reading: the film keeps illustrative tiles and only the marks in chapter 6; the treatment says nothing is built yet.",
+     "short": "Film keeps illustrative tiles; nothing built",
+     "reading": true
     }
    ],
    "recommendation": {
@@ -2049,8 +2101,8 @@
    "note": null,
    "src": [
     "s3",
-    "s10",
-    "s11"
+    "s11",
+    "s12"
    ]
   },
   {
@@ -2065,7 +2117,9 @@
    "options": [
     {
      "choice": "Set the variable and secret in the apply environment, then merge the PR",
-     "then": "The repository renames itself to AgileCells__IaC and creates the four agent homes and the website; the old Factory item #57 is closed unmerged."
+     "then": "The repository renames itself to AgileCells__IaC and creates the four agent homes and the website; the old Factory item #57 is closed unmerged.",
+     "short": "Repository renames; four agent homes and website created",
+     "reading": false
     }
    ],
    "recommendation": null,
@@ -2099,11 +2153,15 @@
    "options": [
     {
      "choice": "Give the word in cl-3.conductor's session",
-     "then": "Our reading: cl-3.conductor starts the film cells."
+     "then": "Our reading: cl-3.conductor starts the film cells.",
+     "short": "cl-3.conductor starts the film cells",
+     "reading": true
     },
     {
      "choice": "Say whether one lead makes both the CRM and locked-in-code films",
-     "then": "The pipeline asks this; no answer is written."
+     "then": "The pipeline asks this; no answer is written.",
+     "short": "No answer is written yet",
+     "reading": false
     }
    ],
    "recommendation": null,
@@ -2137,11 +2195,15 @@
    "options": [
     {
      "choice": "Watch v0.4, then decide whether the two internal infographic tests (SR-02, SR-16) may be shown",
-     "then": "Our reading: they stay out of the film unless you allow them."
+     "then": "Our reading: they stay out of the film unless you allow them.",
+     "short": "Tests stay out unless you allow them",
+     "reading": true
     },
     {
      "choice": "Choose a cover",
-     "then": "The creative director found v0.4's cover does not pass at phone size; v0.5 uses a redone cover unless you choose otherwise."
+     "then": "The creative director found v0.4's cover does not pass at phone size; v0.5 uses a redone cover unless you choose otherwise.",
+     "short": "v0.5 gets the redone cover",
+     "reading": false
     }
    ],
    "recommendation": {
@@ -2165,9 +2227,9 @@
    "note": null,
    "src": [
     "s3",
-    "s12",
     "s13",
-    "s13"
+    "s14",
+    "s14"
    ]
   },
   {
@@ -2182,11 +2244,15 @@
    "options": [
     {
      "choice": "Watch and sign the exact versions",
-     "then": "The requester listens to the names; the v0.5 render needs redoing with the new voice."
+     "then": "The requester listens to the names; the v0.5 render needs redoing with the new voice.",
+     "short": "Requester checks names; v0.5 render redone",
+     "reading": false
     },
     {
      "choice": "Ask for changes",
-     "then": "Our reading: the cell revises and re-renders, as it has since the last version."
+     "then": "Our reading: the cell revises and re-renders, as it has since the last version.",
+     "short": "Cell revises and re-renders",
+     "reading": true
     }
    ],
    "recommendation": null,
@@ -2206,9 +2272,9 @@
    "current": true,
    "note": null,
    "src": [
-    "s14",
+    "s15",
     "s4",
-    "s15"
+    "s16"
    ]
   },
   {
@@ -2223,7 +2289,9 @@
    "options": [
     {
      "choice": "Say merge in cl-3.factory's session",
-     "then": "Our reading: the two repositories are merged."
+     "then": "Our reading: the two repositories are merged.",
+     "short": "The two repositories are merged",
+     "reading": true
     }
    ],
    "recommendation": null,
@@ -2257,11 +2325,15 @@
    "options": [
     {
      "choice": "Sign the exact version",
-     "then": "Record it with Record and send."
+     "then": "Record it with Record and send.",
+     "short": "Record it with Record and send",
+     "reading": false
     },
     {
      "choice": "Ask for changes",
-     "then": "Our reading: a new version follows, as v0.4 did from your notes on v0.3."
+     "then": "Our reading: a new version follows, as v0.4 did from your notes on v0.3.",
+     "short": "A new version follows",
+     "reading": true
     }
    ],
    "recommendation": null,
@@ -2281,7 +2353,7 @@
    "note": null,
    "src": [
     "s3",
-    "s16"
+    "s17"
    ]
   },
   {
@@ -2296,7 +2368,9 @@
    "options": [
     {
      "choice": "Say yes in its session to run the signing setup",
-     "then": "It makes its key and first commit."
+     "then": "It makes its key and first commit.",
+     "short": "It makes its key and first commit",
+     "reading": false
     }
    ],
    "recommendation": null,
@@ -2315,8 +2389,8 @@
    "current": true,
    "note": null,
    "src": [
-    "s1",
-    "s17"
+    "s5",
+    "s18"
    ]
   }
  ],

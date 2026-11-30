@@ -11,15 +11,21 @@
    "options": [
     {
      "choice": "Say which of the policies to enforce",
-     "then": "Our reading: those are enforced and the rest stay drafts. The file defines no modes yet."
+     "then": "Our reading: those are enforced and the rest stay drafts. The file defines no modes yet.",
+     "short": "Those policies are enforced; the rest stay drafts",
+     "reading": true
     },
     {
      "choice": "Ask cl-2.abp to define enforcement modes first",
-     "then": "Our reading: nothing is enforced until modes exist. The maestro's note asks 'in which mode', but no file defines any."
+     "then": "Our reading: nothing is enforced until modes exist. The maestro's note asks 'in which mode', but no file defines any.",
+     "short": "Nothing enforced until modes exist",
+     "reading": true
     },
     {
      "choice": "Leave them as drafts",
-     "then": "None is enforced; they stay drafts."
+     "then": "None is enforced; they stay drafts.",
+     "short": "None enforced; they stay drafts",
+     "reading": false
     }
    ],
    "recommendation": null,
@@ -68,7 +74,9 @@
    "options": [
     {
      "choice": "Set the variable and secret in the apply environment, then merge the PR",
-     "then": "The repository renames itself to AgileCells__IaC and creates the four agent homes and the website; the old Factory item #57 is closed unmerged."
+     "then": "The repository renames itself to AgileCells__IaC and creates the four agent homes and the website; the old Factory item #57 is closed unmerged.",
+     "short": "Repository renames; four agent homes and website created",
+     "reading": false
     }
    ],
    "recommendation": null,
@@ -105,11 +113,15 @@
    "options": [
     {
      "choice": "Sign the exact version",
-     "then": "Record it if you want it; a public cut will leave the overnight brief out."
+     "then": "Record it if you want it; a public cut will leave the overnight brief out.",
+     "short": "Record it; public cut omits overnight brief",
+     "reading": false
     },
     {
      "choice": "Answer the five questions",
-     "then": "The cell's next version uses your answers on the name, language, overnight brief reach, lengths and whether editors are named."
+     "then": "The cell's next version uses your answers on the name, language, overnight brief reach, lengths and whether editors are named.",
+     "short": "Next version uses your answers",
+     "reading": false
     }
    ],
    "recommendation": null,
@@ -156,11 +168,15 @@
    "options": [
     {
      "choice": "Answer section 7's questions",
-     "then": "Section 7 asks: a real example policy, the no-policy count, one agent number or two, RiskMandate's brand, the studio credit's wording."
+     "then": "Section 7 asks: a real example policy, the no-policy count, one agent number or two, RiskMandate's brand, the studio credit's wording.",
+     "short": "Five questions: policy, count, numbers, brand, credit",
+     "reading": false
     },
     {
      "choice": "Leave them",
-     "then": "Our reading: the film keeps illustrative tiles and only the marks in chapter 6; the treatment says nothing is built yet."
+     "then": "Our reading: the film keeps illustrative tiles and only the marks in chapter 6; the treatment says nothing is built yet.",
+     "short": "Film keeps illustrative tiles; nothing built",
+     "reading": true
     }
    ],
    "recommendation": {
@@ -208,11 +224,15 @@
    "options": [
     {
      "choice": "Give the word in cl-3.conductor's session",
-     "then": "Our reading: cl-3.conductor starts the film cells."
+     "then": "Our reading: cl-3.conductor starts the film cells.",
+     "short": "cl-3.conductor starts the film cells",
+     "reading": true
     },
     {
      "choice": "Say whether one lead makes both the CRM and locked-in-code films",
-     "then": "The pipeline asks this; no answer is written."
+     "then": "The pipeline asks this; no answer is written.",
+     "short": "No answer is written yet",
+     "reading": false
     }
    ],
    "recommendation": null,
@@ -248,11 +268,15 @@
    "options": [
     {
      "choice": "Watch v0.4, then decide whether the two internal infographic tests (SR-02, SR-16) may be shown",
-     "then": "Our reading: they stay out of the film unless you allow them."
+     "then": "Our reading: they stay out of the film unless you allow them.",
+     "short": "Tests stay out unless you allow them",
+     "reading": true
     },
     {
      "choice": "Choose a cover",
-     "then": "The creative director found v0.4's cover does not pass at phone size; v0.5 uses a redone cover unless you choose otherwise."
+     "then": "The creative director found v0.4's cover does not pass at phone size; v0.5 uses a redone cover unless you choose otherwise.",
+     "short": "v0.5 gets the redone cover",
+     "reading": false
     }
    ],
    "recommendation": {
@@ -307,11 +331,15 @@
    "options": [
     {
      "choice": "Watch and sign the exact versions",
-     "then": "The requester listens to the names; the v0.5 render needs redoing with the new voice."
+     "then": "The requester listens to the names; the v0.5 render needs redoing with the new voice.",
+     "short": "Requester checks names; v0.5 render redone",
+     "reading": false
     },
     {
      "choice": "Ask for changes",
-     "then": "Our reading: the cell revises and re-renders, as it has since the last version."
+     "then": "Our reading: the cell revises and re-renders, as it has since the last version.",
+     "short": "Cell revises and re-renders",
+     "reading": true
     }
    ],
    "recommendation": null,
@@ -356,7 +384,9 @@
    "options": [
     {
      "choice": "Say merge in cl-3.factory's session",
-     "then": "Our reading: the two repositories are merged."
+     "then": "Our reading: the two repositories are merged.",
+     "short": "The two repositories are merged",
+     "reading": true
     }
    ],
    "recommendation": null,
@@ -393,11 +423,15 @@
    "options": [
     {
      "choice": "Sign the exact version",
-     "then": "Record it with Record and send."
+     "then": "Record it with Record and send.",
+     "short": "Record it with Record and send",
+     "reading": false
     },
     {
      "choice": "Ask for changes",
-     "then": "Our reading: a new version follows, as v0.4 did from your notes on v0.3."
+     "then": "Our reading: a new version follows, as v0.4 did from your notes on v0.3.",
+     "short": "A new version follows",
+     "reading": true
     }
    ],
    "recommendation": null,
@@ -440,7 +474,9 @@
    "options": [
     {
      "choice": "Say yes in its session to run the signing setup",
-     "then": "It makes its key and first commit."
+     "then": "It makes its key and first commit.",
+     "short": "It makes its key and first commit",
+     "reading": false
     }
    ],
    "recommendation": null,

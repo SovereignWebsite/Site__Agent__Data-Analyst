@@ -285,7 +285,7 @@
    "title": "SSC folk heritage: two films",
    "kind": "watch and sign",
    "from": "production office",
-   "context": "Two films made by the Studio's agents, not by the conservatoire, for the Seven Sisters Conservatoire: film 1 (v0.5, a new AI voice, 95 s) and film 2, the making-of (v0.2, 104 s).",
+   "context": "Two films made by the Studio's agents for the Seven Sisters Conservatoire's 2027 activity, not made by it: film 1 (v0.5, a new AI voice, 95 s) and film 2, the making-of (v0.2, 104 s).",
    "why_dinis": "The cell says both wait for you; the 95 s length (over 90) is yours to decide.",
    "options": [
     {
@@ -317,6 +317,10 @@
     [
      "AgileCell__Studio__Production-Office",
      "slate.json"
+    ],
+    [
+     "AgileCell__Video__SSC-Folk-Heritage",
+     "film/brief.md"
     ]
    ],
    "check": [

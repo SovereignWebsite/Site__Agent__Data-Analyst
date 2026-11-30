@@ -1,6 +1,6 @@
 # What was left out of data/estate.json
 
-Built 2026-11-30T01:46Z by tools/collect.py. Kinds of thing only, never the values. Counts are how many times a rule fired while reading the sources.
+Built 2026-11-30T01:49Z by tools/collect.py. Kinds of thing only, never the values. Counts are how many times a rule fired while reading the sources.
 
 - connector or credential host name: 1 left out
 - connector or server name: 4 left out

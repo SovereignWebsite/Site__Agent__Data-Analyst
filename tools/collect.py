@@ -415,8 +415,32 @@ for k, lst in sl.items():
         for it in lst:
             if isinstance(it, dict) and re.search(r'waiting for Dinis|waits on Dinis', str(it.get('state', '')), re.I):
                 extra.append({'what': f"Review the {it.get('title', it.get('id'))} films and sign the exact versions.", 'who': 'cl-1.head-of-production', 'link': url_of('AgileCell__Studio__Production-Office', 'slate.json'), 'from': 'production office', 'since': sl_since, 'current': sl_since >= cut, 'src': [S('AgileCell__Studio__Production-Office', 'slate.json')]})
-extra = [e for e in extra if e['current'] and link_ok(e['link'])]
-wait10 = ([e for e in extra if e['from'] == 'studio pipeline'] + [e for e in extra if e['from'] == 'production office'] + wait10)[:10]
+# curated asks with context (tools/asks.json), kept only while their source still says so
+def total_seconds(o):
+    if isinstance(o, dict):
+        return (o['seconds'] if isinstance(o.get('seconds'), (int, float)) else 0) + sum(total_seconds(v) for k, v in o.items() if k != 'seconds')
+    return sum(total_seconds(x) for x in o) if isinstance(o, list) else 0
+curated, dropped_asks = [], []
+for ak in (jl(f'{HERE}/asks.json') or {}).get('asks', []):
+    crepo, cpath, cmust = ak['check']
+    try: still = cmust in open(f'{SRC}/{crepo}/{cpath}').read()
+    except Exception: still = False
+    if not still: dropped_asks.append(ak['id']); continue
+    if not link_ok(ak['act_link']): dropped_asks.append(ak['id'] + ' (link)'); continue
+    ta = None
+    if ak.get('duration'):
+        sec = total_seconds(jl(f"{SRC}/{ak['duration'][0]}/{ak['duration'][1]}"))
+        if sec: ta = f"a {int(sec // 60)}:{int(round(sec % 60)):02d} watch ({int(round(sec))} s)"
+    since = ak['blocks']['since']
+    srcids = [S(r, pth) for r, pth in ak['src']]
+    out = {'id': ak['id'], 'title': ak['title'], 'kind': ak['kind'], 'what': ak['title'][:119], 'who': ak['blocks']['who'][0] if ak['blocks']['who'] else None,
+           'from': ak['from'], 'context': ak['context'], 'why_dinis': ak['why_dinis'], 'options': ak['options'], 'recommendation': ak['recommendation'],
+           'blocks': ak['blocks'], 'time_to_act': ta, 'act_link': ak['act_link'], 'link': ak['act_link'], 'unblocks': ak['unblocks'], 'since': since,
+           'current': since >= (NOW - datetime.timedelta(days=3)).strftime('%Y-%m-%d'), 'note': ak.get('note'), 'src': srcids}
+    curated.append(out)
+curated.sort(key=lambda x: (-x['unblocks'], x['since']), reverse=False)
+curated.sort(key=lambda x: (-x['unblocks'], -int(x['since'].replace('-', ''))))
+wait10 = [dict(c) for c in curated][:10]
 ex_list = [{'kind': k, 'count': n} for k, n in sorted(excl.items())]
 est = {'schema': 'estate-debrief/1', 'read_at': READ_AT, 'window': {'from': activity['window']['from'], 'to': activity['window']['to']},
        'sources': [], 'accounts': [account_row(a) for a in accounts],
@@ -437,7 +461,7 @@ est = {'schema': 'estate-debrief/1', 'read_at': READ_AT, 'window': {'from': acti
                     'top_agents': [{'agent': x['agent'], 'commits': x['commits']} for x in activity['per_agent_top'][:10]],
                     'by_account_per_day': activity['per_account_per_day'], 'total_commits': activity['total_commits'], 'repos_active': activity['repos_active'],
                     'note': 'git log of each repository clone; commits without an Agent: trailer (' + str(activity['commits_without_agent_trailer']) + ') count in days and repos but not in agents. Branches: default branch only.', 'src': ['all']},
-       'waiting_on_dinis': wait10, 'excluded': ex_list}
+       'waiting_on_dinis': wait10, 'waiting_order': 'ordered by what each answer unblocks, most first (counts taken from what each source names: agents, films, questions or repositories); ties newest first', 'waiting_dropped_as_answered_or_unreachable': dropped_asks, 'excluded': ex_list}
 for (repo, path), i in sorted(sid.items(), key=lambda t: t[1]):
     real_path = path and '*' not in path
     c = sh(['git', 'log', '-1', '--format=%h', '--', path], cwd=f'{SRC}/{repo}').strip() if real_path else ''

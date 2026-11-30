@@ -1,0 +1,453 @@
+{
+ "about": "Curated context for each ask that waits on Dinis, written by cl-1.data-analyst from public files only. Every field carries its source in 'src'; null where the sources do not say. collect.py drops an entry when its 'check' string is no longer in the named file (the ask changed or was answered) and fills time_to_act from the film's scenes.json. Read at the time the collector runs.",
+ "asks": [
+  {
+   "id": "abp-policies",
+   "title": "Account B's draft behaviour policies",
+   "kind": "decide",
+   "from": "maestro note",
+   "context": "cl-2.abp drafted Agent Behaviour Policies for account B's 22 agents, deny by default: what is not granted is outside the mandate. They are data only.",
+   "why_dinis": "The policies file says none is enforced until Dinis says so, in cl-2.abp's session.",
+   "options": [
+    {
+     "choice": "Say which policies to enforce, and in which mode",
+     "then": "Those policies are enforced; the rest stay draft."
+    },
+    {
+     "choice": "Leave them as drafts",
+     "then": "None is enforced (deny by default as drafted)."
+    }
+   ],
+   "recommendation": null,
+   "blocks": {
+    "what": "No policy for account B's agents is enforced.",
+    "who": [
+     "cl-2.abp"
+    ],
+    "since": "2026-11-29"
+   },
+   "duration": null,
+   "act_link": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-b/policies/policies.json",
+   "unblocks": 22,
+   "src": [
+    [
+     "Site__Agent__Maestro",
+     "site/factory/dinis-cruz/account-b/now.md"
+    ],
+    [
+     "Site__Agent__ABP",
+     "site/factory/dinis-cruz/account-b/policies/policies.json"
+    ],
+    [
+     "Site__Agent__ABP",
+     "site/factory/dinis-cruz/account-b/policies/README.md"
+    ]
+   ],
+   "check": [
+    "Site__Agent__Maestro",
+    "site/factory/dinis-cruz/account-b/now.md",
+    "draft policies for account B"
+   ]
+  },
+  {
+   "id": "agilecells-iac",
+   "title": "AgileCells IaC: set its variable and secret, merge its PR",
+   "kind": "give access",
+   "from": "maestro note",
+   "context": "A pull request in the AgileCells IaC repository renames it to AgileCells__IaC and creates four agent homes and the website. It needs the factory app's variable and secret set in its apply environment first.",
+   "why_dinis": null,
+   "options": [
+    {
+     "choice": "Set the variable and secret in the apply environment, then merge the PR",
+     "then": "The repository renames itself to AgileCells__IaC and creates the four agent homes and the website; the old Factory item #57 is closed unmerged."
+    }
+   ],
+   "recommendation": null,
+   "blocks": {
+    "what": "The AgileCells repository rename and its four agent homes and website.",
+    "who": [
+     "cl-3.maestro"
+    ],
+    "since": "2026-11-28"
+   },
+   "duration": null,
+   "act_link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-c/restart.md",
+   "unblocks": 5,
+   "note": "As of 28 Nov 01:20 UTC, as the maestro wrote it; the source may be older than other items.",
+   "src": [
+    [
+     "Site__Agent__Maestro",
+     "site/factory/dinis-cruz/account-c/restart.md"
+    ]
+   ],
+   "check": [
+    "Site__Agent__Maestro",
+    "site/factory/dinis-cruz/account-c/restart.md",
+    "AgileCells-AgileCells__IaC"
+   ]
+  },
+  {
+   "id": "newsreel",
+   "title": "Newsreel v0.4 and v0.5, and five questions",
+   "kind": "watch and sign",
+   "from": "studio pipeline",
+   "context": "A mock-up of the PrompTugal.news newsreel: the latest story, the weather for Portugal and London, and an overnight brief, read by synthetic presenters drawn by code with a voice made by AI. v0.4 is landscape, v0.5 the portrait cut.",
+   "why_dinis": "Nothing is posted or published to any channel before Dinis approves the exact version; the overnight block is a personal brief for him.",
+   "options": [
+    {
+     "choice": "Sign the exact version",
+     "then": "Record it if you want it; a public cut will leave the overnight brief out."
+    },
+    {
+     "choice": "Answer the five questions",
+     "then": "The cell builds the next version from your answers: the name, the language, how far the overnight brief may read, the lengths, and whether the description names its editors."
+    }
+   ],
+   "recommendation": null,
+   "blocks": {
+    "what": "The next newsreel version and any public cut; nothing is published.",
+    "who": [
+     "cl-3.newsreel"
+    ],
+    "since": "2026-11-29"
+   },
+   "duration": [
+    "Site__Agent__Studio",
+    "site/productions/newsreel/v0.5/scenes.json"
+   ],
+   "act_link": "https://studio.agents.sovereignweb.site/productions/newsreel/v0.5/",
+   "unblocks": 5,
+   "src": [
+    [
+     "Site__Agent__Studio",
+     "site/productions/pipeline.json"
+    ],
+    [
+     "Site__Agent__Studio",
+     "site/productions/newsreel/production.json"
+    ],
+    [
+     "AgileCell__Video__Newsreel",
+     "docs/brief.md"
+    ]
+   ],
+   "check": [
+    "Site__Agent__Studio",
+    "site/productions/pipeline.json",
+    "\"film\": \"newsreel\""
+   ]
+  },
+  {
+   "id": "abp-film",
+   "title": "ABP film treatment v0.3: five open questions",
+   "kind": "send notes",
+   "from": "studio pipeline",
+   "context": "A film for RiskMandate on Agent Behaviour Policies, from one agent to hundreds. The treatment v0.3 is written; nothing is built or approved yet.",
+   "why_dinis": "The treatment says Dinis Cruz decides; section 7 lists what is still his.",
+   "options": [
+    {
+     "choice": "Answer section 7's questions",
+     "then": "They are: a real named example policy in chapter 2, whether to show the count of agents with no policy, one agent number or two in the voice, RiskMandate's brand, and the small print wording for the studio credit."
+    },
+    {
+     "choice": "Leave them",
+     "then": "The film keeps illustrative tiles and only the marks in chapter 6; the treatment says nothing is built yet."
+    }
+   ],
+   "recommendation": {
+    "choice": "Keep both agent numbers, with their scopes",
+    "why": "They are different nights and scopes (the treatment's proposal).",
+    "by": "cl-3.productions-abp"
+   },
+   "blocks": {
+    "what": "The ABP film build.",
+    "who": [
+     "cl-3.productions-abp"
+    ],
+    "since": "2026-11-29"
+   },
+   "duration": null,
+   "act_link": "https://studio.agents.sovereignweb.site/productions/abp-film/treatment.md",
+   "unblocks": 5,
+   "src": [
+    [
+     "Site__Agent__Studio",
+     "site/productions/pipeline.json"
+    ],
+    [
+     "Site__Agent__Studio",
+     "site/productions/abp-film/treatment.md"
+    ],
+    [
+     "AgileCell__Video__ABP-Explainer",
+     "now.md"
+    ]
+   ],
+   "check": [
+    "Site__Agent__Studio",
+    "site/productions/abp-film/treatment.md",
+    "Still Dinis's to decide"
+   ]
+  },
+  {
+   "id": "start-cells",
+   "title": "Start three waiting film cells",
+   "kind": "start work",
+   "from": "studio pipeline",
+   "context": "Three films sit at the brief stage: 'You think this was made by AI. Not one frame of it was.' (not-an-ai-video), 'A CRM to run Agile Cells' (crm-for-cells) and 'Lock the workflow in code' (locked-in-code). Each has a brief and borrows the journalist and design.c.",
+   "why_dinis": "Each lists its lead as waiting for Dinis's word to conductor.c.",
+   "options": [
+    {
+     "choice": "Give the word in cl-3.conductor's session",
+     "then": "cl-3.conductor starts the film cells."
+    },
+    {
+     "choice": "Say whether one lead makes both the CRM and locked-in-code films",
+     "then": "The pipeline asks this; no answer is written."
+    }
+   ],
+   "recommendation": null,
+   "blocks": {
+    "what": "Three films stay at the brief stage.",
+    "who": [
+     "cl-3.conductor"
+    ],
+    "since": "2026-11-29"
+   },
+   "duration": null,
+   "act_link": "https://studio.agents.sovereignweb.site/productions/pipeline/",
+   "unblocks": 3,
+   "src": [
+    [
+     "Site__Agent__Studio",
+     "site/productions/pipeline.json"
+    ]
+   ],
+   "check": [
+    "Site__Agent__Studio",
+    "site/productions/pipeline.json",
+    "waiting for Dinis's word to conductor.c"
+   ]
+  },
+  {
+   "id": "higgsfield",
+   "title": "Higgsfield showreel v0.4",
+   "kind": "watch and sign",
+   "from": "studio pipeline",
+   "context": "What one AI media service made for us in a day and what our code did with it: it gives cheap, good stills that our code can frame, light and move, but its clips are not yet worth what they cost.",
+   "why_dinis": null,
+   "options": [
+    {
+     "choice": "Watch v0.4, then decide whether the two internal infographic tests (SR-02, SR-16) may be shown",
+     "then": "They stay out of the film unless you allow them."
+    },
+    {
+     "choice": "Choose a cover",
+     "then": "The creative director found v0.4's cover does not pass at phone size, so v0.5 uses a redone cover unless Dinis chooses otherwise."
+    }
+   ],
+   "recommendation": null,
+   "blocks": {
+    "what": "Higgsfield showreel v0.5.",
+    "who": [
+     "cl-3.productions-higgsfield"
+    ],
+    "since": "2026-11-29"
+   },
+   "duration": [
+    "Site__Agent__Studio",
+    "site/productions/higgsfield-showreel/v0.4/scenes.json"
+   ],
+   "act_link": "https://studio.agents.sovereignweb.site/productions/higgsfield-showreel/v0.4/",
+   "unblocks": 2,
+   "src": [
+    [
+     "Site__Agent__Studio",
+     "site/productions/pipeline.json"
+    ],
+    [
+     "Site__Agent__Studio",
+     "site/productions/higgsfield-showreel/production.json"
+    ],
+    [
+     "AgileCell__Video__Higgsfield-Showreel",
+     "now.md"
+    ]
+   ],
+   "check": [
+    "Site__Agent__Studio",
+    "site/productions/pipeline.json",
+    "SR-02"
+   ]
+  },
+  {
+   "id": "ssc",
+   "title": "SSC folk heritage: two films",
+   "kind": "watch and sign",
+   "from": "production office",
+   "context": "Two films for the Seven Sisters Conservatoire: film 1 (v0.5, OpenRouter voice, 95 s) and film 2, the making-of (v0.2, 104 s).",
+   "why_dinis": "The cell says both wait for Dinis Cruz; the 95 s length (over 90) is for him.",
+   "options": [
+    {
+     "choice": "Watch and sign the exact versions",
+     "then": "The requester listens to the names; the v0.5 render needs redoing with the new voice."
+    },
+    {
+     "choice": "Ask for changes",
+     "then": "The cell revises and re-renders; it has already revoiced v0.4 and retimed v0.5 since the last version."
+    }
+   ],
+   "recommendation": null,
+   "blocks": {
+    "what": "The two SSC films stay unsigned.",
+    "who": [
+     "cl-3.productions-ssc",
+     "cl-1.productions.ssc"
+    ],
+    "since": "2026-11-29"
+   },
+   "duration": null,
+   "act_link": "https://ssc-folk-heritage.video.cells.sovereignweb.site/video/",
+   "unblocks": 2,
+   "src": [
+    [
+     "AgileCell__Video__SSC-Folk-Heritage",
+     "now.md"
+    ],
+    [
+     "AgileCell__Studio__Production-Office",
+     "slate.json"
+    ]
+   ],
+   "check": [
+    "AgileCell__Video__SSC-Folk-Heritage",
+    "now.md",
+    "wait for Dinis Cruz"
+   ]
+  },
+  {
+   "id": "factory-merge",
+   "title": "Merge two agent home repositories",
+   "kind": "decide",
+   "from": "maestro note",
+   "context": "In factory.c's session: merge Site__Agent__Productions and Site__Agent__Maestro__ChatGPT__1.",
+   "why_dinis": null,
+   "options": [
+    {
+     "choice": "Say merge in cl-3.factory's session",
+     "then": "The two repositories are merged."
+    }
+   ],
+   "recommendation": null,
+   "blocks": {
+    "what": "The Productions and Maestro ChatGPT home repositories.",
+    "who": [
+     "cl-3.factory"
+    ],
+    "since": "2026-11-28"
+   },
+   "duration": null,
+   "act_link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-c/restart.md",
+   "unblocks": 2,
+   "note": "As of 28 Nov 01:20 UTC, as the maestro wrote it.",
+   "src": [
+    [
+     "Site__Agent__Maestro",
+     "site/factory/dinis-cruz/account-c/restart.md"
+    ]
+   ],
+   "check": [
+    "Site__Agent__Maestro",
+    "site/factory/dinis-cruz/account-c/restart.md",
+    "merge Site__Agent__Productions"
+   ]
+  },
+  {
+   "id": "social",
+   "title": "How we publish v0.4",
+   "kind": "watch and sign",
+   "from": "studio pipeline",
+   "context": "How this studio publishes its films: an Agile Cell at work, drawn in the browser with a voice made by AI. v0.4 has the cover and hook he asked for, and an article.",
+   "why_dinis": "The studio's status note: waiting for Dinis Cruz to watch and approve; nothing is published.",
+   "options": [
+    {
+     "choice": "Sign the exact version",
+     "then": "Record it with Record and send."
+    },
+    {
+     "choice": "Ask for changes",
+     "then": "A new version follows, as v0.4 did from his notes on v0.3."
+    }
+   ],
+   "recommendation": null,
+   "blocks": {
+    "what": "Publishing the film to Instagram, LinkedIn and YouTube.",
+    "who": [
+     "cl-3.productions"
+    ],
+    "since": "2026-11-29"
+   },
+   "duration": [
+    "Site__Agent__Studio",
+    "site/productions/social-posting/v0.4/scenes.json"
+   ],
+   "act_link": "https://studio.agents.sovereignweb.site/productions/social-posting/v0.4/",
+   "unblocks": 1,
+   "src": [
+    [
+     "Site__Agent__Studio",
+     "site/productions/pipeline.json"
+    ],
+    [
+     "Site__Agent__Studio",
+     "site/productions/social-posting/production.json"
+    ]
+   ],
+   "check": [
+    "Site__Agent__Studio",
+    "site/productions/pipeline.json",
+    "social-posting"
+   ]
+  },
+  {
+   "id": "instagram-b",
+   "title": "Let cl-2.instagram make its key",
+   "kind": "give access",
+   "from": "maestro note",
+   "context": "cl-2.instagram's classifier refused to run its signing setup in Site__Agent__Instagram, so it cannot make its key or its first commit.",
+   "why_dinis": "Only Dinis instructs inside an agent's own session (the start guide).",
+   "options": [
+    {
+     "choice": "Say yes in its session to run the signing setup",
+     "then": "It makes its key and first commit."
+    }
+   ],
+   "recommendation": null,
+   "blocks": {
+    "what": "cl-2.instagram's key and first commit.",
+    "who": [
+     "cl-2.instagram"
+    ],
+    "since": "2026-11-29"
+   },
+   "duration": null,
+   "act_link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/now.md",
+   "unblocks": 1,
+   "src": [
+    [
+     "Site__Agent__Maestro",
+     "site/factory/dinis-cruz/account-b/now.md"
+    ],
+    [
+     "Site__Agent__Data-Analyst",
+     "START.md"
+    ]
+   ],
+   "check": [
+    "Site__Agent__Maestro",
+    "site/factory/dinis-cruz/account-b/now.md",
+    "setup-signing.sh instagram.b"
+   ]
+  }
+ ]
+}

@@ -1,5 +1,16 @@
 {
-  "about": "Each agent of this type and the path to its agent.json. Every agent adds its own entry when it starts.",
-  "site": "github.com/SovereignWebsite/Site__Agent__Data-Analyst",
-  "owners": []
+ "about": "Each agent of this type and the path to its agent.json. Every agent adds its own entry when it starts.",
+ "site": "github.com/SovereignWebsite/Site__Agent__Data-Analyst",
+ "owners": [
+  {
+   "owner": "dinis-cruz",
+   "accounts": [
+    {
+     "account": "cl-1",
+     "agent": "cl-1.data-analyst@SovereignWebsite.dinis",
+     "agent_json": "/factory/dinis-cruz/cl-1/data-analyst/agent.json"
+    }
+   ]
+  }
+ ]
 }

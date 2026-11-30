@@ -311,6 +311,18 @@ def rhythm_family(r):
 by_rhythm = collections.Counter(); sched_acc = []
 for a, lst in sched_by_acc.items():
     for x in lst: by_rhythm[rhythm_family(x['rhythm'])] += 1
+# Families only (never-list: no agent ids, service names or what a vault holds), written from each account's focus text.
+ROLE_FAMILIES = {'cl-1': 'Coordination, routing, infrastructure, development operations, CRM and sites',
+                 'cl-2': 'Audio and media production, owner onboarding and CRM, decisions and the maestros\' collector',
+                 'cl-3': 'Routing, decisions, studio and policy',
+                 'cl-4': 'Design, decisions, bulletins, advice and strategy',
+                 'cl-5': "Angelo's account; its maestro and router homes are requested",
+                 'cl-6': 'Waiting for a repository; no wakes',
+                 'cl-7': 'Not part of the swarm for now',
+                 'cl-8': 'New; with a router home',
+                 'mi-1': 'An outside agent reached through the router; one studio video job',
+                 'gpt-1': 'An outside agent reached through the router',
+                 'gem-1': 'None yet'}
 def account_row(a):
     i = a['id']; mine = [g for g in real if g['account'] == i]
     top = collections.Counter(g['team'] for g in mine).most_common(1)
@@ -320,7 +332,7 @@ def account_row(a):
     if cell_acc.get(i): hl.append({'text': f"leads {cell_acc[i]} cell{'s' if cell_acc[i] > 1 else ''}", 'src': [S('SovereignWebsite__IaC', 'requests/')]})
     if a['schedule_count']: hl.append({'text': f"{a['schedule_count']} wake schedule{'s' if a['schedule_count'] > 1 else ''} written in its areas", 'src': [S('Site__Agent__Maestro', MA)]})
     if a.get('status') and len(hl) < 3: hl.append({'text': f"status as written by the maestros: {a['status']}", 'src': [S('Site__Agent__Maestro', 'site/accounts/accounts.json')]})
-    return {'id': i, 'label': f"Account {a['was']}" if a.get('was') else i, 'platform': a['platform'], 'role': a['runs'], 'maestro': a['maestro'],
+    return {'id': i, 'label': f"Account {a['was']}" if a.get('was') else i, 'platform': a['platform'], 'role': ROLE_FAMILIES.get(a['id'], 'Not yet described at family level'), 'maestro': fullnames(a['maestro'] or ''),
             'agents': len(mine), 'cells': cell_acc.get(i, 0), 'sessions': sum(1 for g in mine if g['has_session']),
             'schedules': a['schedule_count'], 'last_heartbeat': hb.get('at') if i == hb.get('account') else None,
             'highlights': hl[:3], 'src': [S('Site__Agent__Maestro', 'site/accounts/accounts.json')]}
@@ -481,7 +493,7 @@ for (repo, path), i in sorted(sid.items(), key=lambda t: t[1]):
     c = sh(['git', 'log', '-1', '--format=%h', '--', path], cwd=f'{SRC}/{repo}').strip() if real_path else ''
     est['sources'].append({'id': i, 'repo': 'SovereignWebsite/' + repo, 'path': path or '/', 'ref': 'dev', 'commit': c or sources.get(repo, {}).get('commit'), 'url': url_of(repo, path) if real_path and not path.endswith('/') else url_of(repo) + (f'/tree/dev/{path}' if path else '')})
 est['sources'].append({'id': 'all', 'repo': 'all repositories listed in the IaC requests/', 'path': 'git log', 'ref': 'dev', 'commit': None, 'url': url_of('SovereignWebsite__IaC')})
-side = {'agents': [({k: v for k, v in g.items() if k != 'has_session'} if not g['customer_site'] else {'team': g['team'], 'account': g['account'], 'state': g['state']}) for g in agents], 'cells': cells, 'schedules': schedules, 'repositories_items': [dict(x, repo=mask_repo(x['repo'])) for x in repositories['items']]}
+side = {'agents': [{'team': g['team'], 'account': g['account'], 'state': g['state']} for g in agents], 'cells': cells, 'schedules': schedules, 'repositories_items': [dict(x, repo=mask_repo(x['repo'])) for x in repositories['items']]}
 os.makedirs(OUT, exist_ok=True)
 js = json.dumps(est, indent=1, ensure_ascii=False)
 # final guard: nothing on the never list may survive in the output

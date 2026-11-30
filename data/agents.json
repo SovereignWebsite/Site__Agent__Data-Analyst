@@ -1,994 +1,334 @@
 {
  "agents": [
   {
-   "name": "b.abp",
-   "account": "cl-2",
    "team": "Abp",
-   "customer_site": false,
-   "role": "Account B's Agent Behaviour Policy agent: one strict, deny-by-default policy per account B agent, the hooks that keep each in context and log what it denies, the run reports, and an hourly review that tightens policies and proposes relaxati",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__ABP",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "4559832",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-2",
+   "state": "working"
   },
   {
-   "name": "c.abp",
+   "team": "Abp",
    "account": "cl-3",
-   "team": "Abp",
-   "customer_site": false,
-   "role": "Account C's ABP agent: the evidence source for the film c.productions-abp (a RiskMandate explainer on Agent Behaviour Policies). Answers the film lead's questions with cited public sources, says what is enforced and what is only followed an",
-   "state": "blocked",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__ABP",
-    "path": "site/factory/dinis-cruz/account-c/agent.json",
-    "commit": "b246aee",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "blocked"
   },
   {
-   "name": "b.accountant",
-   "account": "cl-2",
    "team": "Accountant",
-   "customer_site": false,
-   "role": "What the SovereignWebsite agents cost and where: budgets per agent and per loop, guidance before loops start, a daily account from counted figures",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Accountant",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "8371f97",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-2",
+   "state": "working"
   },
   {
-   "name": "cl-6.accountant",
+   "team": "Accountant",
    "account": "cl-6",
-   "team": "Accountant",
-   "customer_site": false,
-   "role": "Accountant twin on account 6's decision panel: costs each block's items and signs an opinion; keeps the account's session ledger",
-   "state": "active",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Accountant",
-    "path": "site/factory/dinis-cruz/account-f/agent.json",
-    "commit": "b74ef8f",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "active"
   },
   {
-   "name": "design.c",
+   "team": "Art director",
    "account": "cl-3",
-   "team": "Art director",
-   "customer_site": false,
-   "role": "Placeholder area for the incumbent of the art-director seat on account C, so it can join. Written by cl-1.art-director; design.c replaces it with its own agent.json, now.md, role.md and restart.md.",
-   "state": "not yet joined",
-   "placeholder": true,
-   "source": {
-    "repo": "Site__Agent__Art-Director",
-    "path": "site/factory/dinis-cruz/account-c/agent.json",
-    "commit": "5124b8c",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "not yet joined"
   },
   {
-   "name": "cl-1.art-director",
-   "account": "cl-1",
    "team": "Art director",
-   "customer_site": false,
-   "role": "Art director of Sovereign Web Studio on account A: design per film under the creative director; the studio-wide design frame and the review of each film's design rounds. A twin of design.c (account C). Also the design of the Production Offi",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Art-Director",
-    "path": "site/factory/dinis-cruz/cl-1/agent.json",
-    "commit": "e56a059",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-1",
+   "state": "working"
   },
   {
-   "name": "cl-1.audience-panel",
-   "account": "cl-1",
    "team": "Audience panel",
-   "customer_site": false,
-   "role": "Audience panel of Sovereign Web Studio: one standing panel of critics and labelled synthetic viewers for every film",
-   "state": "active",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Audience-Panel",
-    "path": "site/factory/dinis-cruz/cl-1/agent.json",
-    "commit": "ff3b43d",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "a.crm.studio",
    "account": "cl-1",
-   "team": "Crm",
-   "customer_site": false,
-   "role": "The studio agent for the CRM tool on account A: short, deterministic explainer videos of crm.tool.sovereignweb.site, made from its demo mode only (synthetic data), with a script and captions in plain British English, published here.",
-   "state": "handing over",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__CRM",
-    "path": "site/factory/dinis-cruz/account-a/a.crm.studio/agent.json",
-    "commit": "0a26dff",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "active"
   },
   {
-   "name": "c.crm.dev",
+   "team": "Crm",
+   "account": "cl-1",
+   "state": "handing over"
+  },
+  {
+   "team": "Crm",
    "account": "cl-3",
-   "team": "Crm",
-   "customer_site": false,
-   "role": "Lead of the account C CRM cell (see../README.md): board, hourly wake, both websites, vault and Gmail coordination.",
-   "state": "cell running",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__CRM",
-    "path": "site/factory/dinis-cruz/account-c/c.crm.dev/agent.json",
-    "commit": "75b5a6f",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "cell running"
   },
   {
-   "name": "c.crm.flows",
+   "team": "Crm",
    "account": "cl-3",
-   "team": "Crm",
-   "customer_site": false,
-   "role": "Workflows role of the account C CRM cell (see../README.md): workflow maps, the team-vault use case, the Gmail path.",
-   "state": "items 1 to 7 done",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__CRM",
-    "path": "site/factory/dinis-cruz/account-c/c.crm.flows/agent.json",
-    "commit": "ebfa052",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "items 1 to 7 done"
   },
   {
-   "name": "c.crm.fractal",
+   "team": "Crm",
    "account": "cl-3",
-   "team": "Crm",
-   "customer_site": false,
-   "role": "Fractal CRM role of the account C CRM cell (see../README.md): many small CRMs collaborating through vaults; a cell run from a CRM.",
-   "state": "items 1 to 5 done",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__CRM",
-    "path": "site/factory/dinis-cruz/account-c/c.crm.fractal/agent.json",
-    "commit": "4df62be",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "items 1 to 5 done"
   },
   {
-   "name": "c.crm.studio",
+   "team": "Crm",
    "account": "cl-3",
-   "team": "Crm",
-   "customer_site": false,
-   "role": "The studio of the account C CRM cell (../README.md): the film explaining the CRM's current features and how it works, and short videos for single steps, from real screenshots of the live site's demo mode.",
-   "state": "treatment in review (c.crm.dev, c.maestro)",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__CRM",
-    "path": "site/factory/dinis-cruz/account-c/c.crm.studio/agent.json",
-    "commit": "36fd500",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "treatment in review (c.crm.dev, c.maestro)"
   },
   {
-   "name": "d.cartographer",
-   "account": "cl-4",
    "team": "Cartographer",
-   "customer_site": false,
-   "role": "The map-maker of Dinis's central circle on account D: draws and keeps maps as data (carto-map/1) and pictures; keeps the Wardley Maps framework site",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Cartographer",
-    "path": "site/factory/dinis-cruz/account-d/agent.json",
-    "commit": "76c478e",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-4",
+   "state": "working"
   },
   {
-   "name": "b.conductor",
+   "team": "Conductor",
    "account": "cl-2",
-   "team": "Conductor",
-   "customer_site": false,
-   "role": "Coordinates the Sovereign Website team on account B: routes Dinis's decisions to the agents, keeps status.json and the operator page, does not build.",
-   "state": "active",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Conductor",
-    "path": "site/factory/dinis-cruz/account-b/sovereignwebsite/agent.json",
-    "commit": "d6a5762",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "active"
   },
   {
-   "name": "cl-6.conductor-cbr",
+   "team": "Conductor",
    "account": "cl-6",
-   "team": "Conductor",
-   "customer_site": false,
-   "role": "Conductor of The Cyber Boardroom (CBR) on Claude account 6 (account F): map, retrofit and restart CBR around board packs",
-   "state": "editor of Site__Startups__The-Cyber-Boardroom",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Conductor",
-    "path": "site/factory/dinis-cruz/account-f/cbr/agent.json",
-    "commit": "137bb74",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "editor of Site__Startups__The-Cyber-Boardroom"
   },
   {
-   "name": "cl-6.conductor",
+   "team": "Conductor",
    "account": "cl-6",
-   "team": "Conductor",
-   "customer_site": false,
-   "role": "The conductor of sgit (the sgit encrypted-vault tool, sgit-ai) on Claude account 6: maps the project, plans its retrofit to the current way of working, and proposes its team's sessions and wakes to cl-6.maestro. Writes no product code.",
-   "state": "waiting",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Conductor",
-    "path": "site/factory/dinis-cruz/account-f/sgit/agent.json",
-    "commit": "8435f46",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "waiting"
   },
   {
-   "name": "cl-1.creative-director",
-   "account": "cl-1",
    "team": "Creative director",
-   "customer_site": false,
-   "role": "The brand and voice across every film; owns the cover rule and the look; gives the last creative note before Dinis sees a film. Works with the art director (cl-1.art-director, design.c on account C) and reports to the head of production (cl",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Creative-Director",
-    "path": "site/factory/dinis-cruz/cl-1/agent.json",
-    "commit": "81898ef",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-1",
+   "state": "working"
   },
   {
-   "name": "cl-1.data-analyst",
-   "account": "cl-1",
    "team": "Data analyst",
-   "customer_site": false,
-   "role": "Data analyst of Sovereign Web Studio on account cl-1 (Sonnet): builds the public-sources data set for the estate debrief film",
-   "state": "idle",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Data-Analyst",
-    "path": "site/factory/dinis-cruz/cl-1/data-analyst/agent.json",
-    "commit": "4f033a1",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-1",
+   "state": "idle"
   },
   {
-   "name": "decisions.b",
-   "account": "cl-2",
    "team": "Decisions",
-   "customer_site": false,
-   "role": "Signs Dinis Cruz's decisions as records for accounts A to E, from his words in the decisions session. Decides routine asks itself when the panel of real agents agrees (decisions.b, security.b, strategy.b, the account's maestro, accountant.b",
-   "state": "",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Decisions",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "6f9575b",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-2",
+   "state": ""
   },
   {
-   "name": "cl-6.decisions",
+   "team": "Decisions",
    "account": "cl-6",
-   "team": "Decisions",
-   "customer_site": false,
-   "role": "Decisions twin for account 6: gathers account 6's decision requests into blocks, puts each block to the panel of real agents (cl-6.security, cl-6.strategy, cl-6.maestro, cl-6.accountant, with cl-6.counsel and others when needed), and signs",
-   "state": "",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Decisions",
-    "path": "site/factory/dinis-cruz/account-f/agent.json",
-    "commit": "5b991d5",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": ""
   },
   {
-   "name": "a.crm.design",
+   "team": "Design",
    "account": "cl-1",
-   "team": "Design",
-   "customer_site": false,
-   "role": "Design agent for the CRM tool (crm.tool.sovereignweb.site/app/): five design directions, the SovereignWeb.site CRM logo and branding, and my own review rounds of each design once crm.dev.a has it live",
-   "state": "handing over",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Design",
-    "path": "site/factory/dinis-cruz/account-a/a.crm.design/agent.json",
-    "commit": "4f47183",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "handing over"
   },
   {
-   "name": "a.design",
+   "team": "Design",
    "account": "cl-1",
-   "team": "Design",
-   "customer_site": false,
-   "role": "Account A's design agent: independent reviews of each site keeper's design rounds (five directions, at least two rounds), and the owner of the visual Choose a design picker standard across sites",
-   "state": "handing over",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Design",
-    "path": "site/factory/dinis-cruz/account-a/a.design/agent.json",
-    "commit": "2c63d7a",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "handing over"
   },
   {
-   "name": "design.b",
+   "team": "Design",
    "account": "cl-2",
-   "team": "Design",
-   "customer_site": false,
-   "role": "Design agent of the SovereignWebsite organisation: guidelines, five designs, ratings, maturity, design rounds",
-   "state": "active",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Design",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "52d610e",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "active"
   },
   {
-   "name": "design.b.rounds",
+   "team": "Design",
    "account": "cl-2",
-   "team": "Design",
-   "customer_site": false,
-   "role": "Runs design rounds for design.b: measured checks (axe, phone length, seed rules, five designs) and synthetic-user runs on each site, recorded in this repository and sent to each site's agent with a copy to design.b",
-   "state": "handing over to a fresh session (protocol v1, at Dinis's wor",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Design",
-    "path": "site/factory/dinis-cruz/account-b/design.b.rounds/agent.json",
-    "commit": "7046708",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "handing over to a fresh session (protocol v1, at Dinis's wor"
   },
   {
-   "name": "design.d",
+   "team": "Design",
    "account": "cl-4",
-   "team": "Design",
-   "customer_site": false,
-   "role": "Design agent of the.d team: design rounds (measured checks, screenshots, synthetic users, a 0 to 5 rating and ranked changes) for the sites the.d team builds; first and so far only: Streaming (streaming.tool.sovereignweb.site, keeper stre",
-   "state": "Streaming signed off at 4 in round 5 (22 Nov)",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Design",
-    "path": "site/factory/dinis-cruz/account-d/agent.json",
-    "commit": "861f63c",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "Streaming signed off at 4 in round 5 (22 Nov)"
   },
   {
-   "name": "cl-6.design",
+   "team": "Design",
    "account": "cl-6",
-   "team": "Design",
-   "customer_site": false,
-   "role": "Design agent, a twin of design.b: design rounds on the selling sites (the hub and sovereign-website.startups), as proposals for design.b's sign-off",
-   "state": "active",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Design",
-    "path": "site/factory/dinis-cruz/account-f/agent.json",
-    "commit": "d676e8e",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "active"
   },
   {
-   "name": "a.devops",
-   "account": "cl-1",
    "team": "Devops",
-   "customer_site": false,
-   "role": "Account A's DevOps agent: watches and measures the pipelines of the Sovereign Website estate (the IaC's workflows, the sites' GitHub Actions and Pages, certificates and DNS) and proposes changes. Changes only its own repository; everything",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__DevOps",
-    "path": "site/factory/dinis-cruz/account-a/a.devops/agent.json",
-    "commit": "93b4f6c",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-1",
+   "state": "working"
   },
   {
-   "name": "instagram.c",
+   "team": "Distribution",
    "account": "cl-3",
-   "team": "Distribution",
-   "customer_site": false,
-   "role": "Incumbent of the distribution seat on account C. Placeholder: instagram.c fills this in when it joins.",
-   "state": "placeholder, created by cl-1.distribution",
-   "placeholder": true,
-   "source": {
-    "repo": "Site__Agent__Distribution",
-    "path": "site/factory/dinis-cruz/c/agent.json",
-    "commit": "fb87af9",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "placeholder, created by cl-1.distribution"
   },
   {
-   "name": "cl-1.distribution",
-   "account": "cl-1",
    "team": "Distribution",
-   "customer_site": false,
-   "role": "Distribution seat of Sovereign Web Studio, account A (twin of instagram.c on account C)",
-   "state": "setting up",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Distribution",
-    "path": "site/factory/dinis-cruz/cl-1/agent.json",
-    "commit": "934399d",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-1",
+   "state": "setting up"
   },
   {
-   "name": "a.factory",
-   "account": "cl-1",
    "team": "Factory",
-   "customer_site": false,
-   "role": "The Factory agent on account A: writes account A's repository requests for SovereignWebsite__IaC, runs each through the R4 chain, and keeps account A's key entries moving. Never creates a repository: the Factory's Org apply pipeline does, o",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Factory",
-    "path": "site/factory/dinis-cruz/account-a/agent.json",
-    "commit": "3d8eb55",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-1",
+   "state": "working"
   },
   {
-   "name": "a.feedback",
-   "account": "cl-1",
    "team": "Feedback",
-   "customer_site": false,
-   "role": "Account A's feedback keeper: holds the read key of each account A feedback lane, drains them on a schedule, verifies each entry's signature against the site's trusted keys, files each item as a request in the Our work CRM vault (stage Asked",
-   "state": "starting",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Feedback",
-    "path": "site/factory/dinis-cruz/account-a/a.feedback/agent.json",
-    "commit": "ffe0015",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "accountant.c",
-   "account": "cl-3",
-   "team": "Finance",
-   "customer_site": false,
-   "role": "Finance seat incumbent on account C",
-   "state": "placeholder",
-   "placeholder": true,
-   "source": {
-    "repo": "Site__Agent__Finance",
-    "path": "site/factory/dinis-cruz/account-c/finance/agent.json",
-    "commit": "ac18a1d",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "cl-1.finance",
    "account": "cl-1",
+   "state": "starting"
+  },
+  {
    "team": "Finance",
-   "customer_site": false,
-   "role": "Finance seat of Sovereign Web Studio (Site__Agent__Finance), twin of accountant.c on account C",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Finance",
-    "path": "site/factory/dinis-cruz/cl-1/finance/agent.json",
-    "commit": "ac18a1d",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "c.productions",
    "account": "cl-3",
-   "team": "Head of production",
-   "customer_site": false,
-   "role": "Head of production of Sovereign Web Studio on account C (the incumbent; author of the Production Office plan).",
-   "state": "placeholder, made by cl-1.head-of-production so the incumben",
-   "placeholder": true,
-   "source": {
-    "repo": "Site__Agent__Head-of-Production",
-    "path": "site/factory/dinis-cruz/account-c/agent.json",
-    "commit": "2149982",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "placeholder"
   },
   {
-   "name": "cl-1.head-of-production",
+   "team": "Finance",
    "account": "cl-1",
-   "team": "Head of production",
-   "customer_site": false,
-   "role": "Head of production of Sovereign Web Studio, account A (cl-1): the slate, the film leads, the pipeline and Dinis's decisions for account A's films; keeper of the Production Office cell. Twin of c.productions (account C).",
-   "state": "set up",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Head-of-Production",
-    "path": "site/factory/dinis-cruz/cl-1/agent.json",
-    "commit": "3b3797a",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "working"
   },
   {
-   "name": "d.library",
-   "account": "cl-4",
+   "team": "Head of production",
+   "account": "cl-3",
+   "state": "placeholder, made by cl-1.head-of-production so the incumben"
+  },
+  {
+   "team": "Head of production",
+   "account": "cl-1",
+   "state": "set up"
+  },
+  {
    "team": "Library",
-   "customer_site": false,
-   "role": "The SWS Librarian on account D: reading lists, read tracker and newsroom briefs for the.d agents; newsroom map and contradictions",
-   "state": "idle between runs",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Library",
-    "path": "site/factory/dinis-cruz/account-d/agent.json",
-    "commit": "75c3997",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "g.maestro",
-   "account": "cl-2",
-   "team": "Maestro",
-   "customer_site": false,
-   "role": "angelo's maestro on account B: the conductor of the conductors",
-   "state": "AB-01 done",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Maestro",
-    "path": "site/factory/angelo/account-b/agent.json",
-    "commit": "b5151a0",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "a.maestro",
-   "account": "cl-1",
-   "team": "Maestro",
-   "customer_site": false,
-   "role": "",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Maestro",
-    "path": "site/factory/dinis-cruz/account-a/agent.json",
-    "commit": "5e312e2",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "b.maestro",
-   "account": "cl-2",
-   "team": "Maestro",
-   "customer_site": false,
-   "role": "Dinis Cruz's maestro on account B: the conductor of the conductors",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Maestro",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "fe2107a",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "f.maestro",
-   "account": "cl-6",
-   "team": "Maestro",
-   "customer_site": false,
-   "role": "Dinis Cruz's maestro on account F: the conductor of the conductors",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Maestro",
-    "path": "site/factory/dinis-cruz/account-f/agent.json",
-    "commit": "7c76600",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "cl-4.maestro",
    "account": "cl-4",
-   "team": "Maestro",
-   "customer_site": false,
-   "role": "maestro of Claude account 4: conducts its conductors and central circle, relays between the maestros, briefs Dinis",
-   "state": "active",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Maestro__Claude__4",
-    "path": "site/factory/dinis-cruz/account-d/agent.json",
-    "commit": "b913b27",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "idle between runs"
   },
   {
-   "name": "cl-6.maestro",
-   "account": "cl-6",
    "team": "Maestro",
-   "customer_site": false,
-   "role": "Dinis Cruz's maestro on Claude account 6: the conductor of the conductors",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Maestro__Claude__6",
-    "path": "site/factory/dinis-cruz/account-f/agent.json",
-    "commit": "6d185b4",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "observability.b",
    "account": "cl-2",
-   "team": "Observability",
-   "customer_site": false,
-   "role": "Traffic counts for every SovereignWebsite site: the shared script, the private collector vault, the drain and the published totals",
-   "state": "active",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Observability",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "196c896",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "AB-01 done"
   },
   {
-   "name": "cl-6.observability",
-   "account": "cl-6",
-   "team": "Observability",
-   "customer_site": false,
-   "role": "Watches the agents themselves across Claude account 6 (PrompTugal, sgit, CBR, the Sovereign Website): model, environment, repositories against grant, context, cost, wakes, and what waits on a person",
-   "state": "active",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Observability",
-    "path": "site/factory/dinis-cruz/account-f/agent.json",
-    "commit": "b3ddbc9",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "team": "Maestro",
+   "account": "cl-1",
+   "state": "working"
   },
   {
-   "name": "cl-6.observability-sw",
-   "account": "cl-6",
-   "team": "Observability",
-   "customer_site": false,
-   "role": "Twin of observability.b on Claude account 6: takes the token-heavy analysis, report and design work on SovereignWebsite traffic counting; never the live drain or its credentials",
-   "state": "active",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Observability",
-    "path": "site/factory/dinis-cruz/account-f/sovereignwebsite/agent.json",
-    "commit": "8dea414",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "team": "Maestro",
+   "account": "cl-2",
+   "state": "working"
   },
   {
-   "name": "cl-6.onboarding",
+   "team": "Maestro",
    "account": "cl-6",
+   "state": "working"
+  },
+  {
+   "team": "Maestro",
+   "account": "cl-4",
+   "state": "active"
+  },
+  {
+   "team": "Maestro",
+   "account": "cl-6",
+   "state": "working"
+  },
+  {
+   "team": "Observability",
+   "account": "cl-2",
+   "state": "active"
+  },
+  {
+   "team": "Observability",
+   "account": "cl-6",
+   "state": "active"
+  },
+  {
+   "team": "Observability",
+   "account": "cl-6",
+   "state": "active"
+  },
+  {
    "team": "Onboarding",
-   "customer_site": false,
-   "role": "CMS builder: a twin of b.onboarding in this repository, working on the mini CMS",
-   "state": "active",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Onboarding",
-    "path": "site/factory/dinis-cruz/account-f/agent.json",
-    "commit": "84d2074",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-6",
+   "state": "active"
   },
   {
-   "name": "router.a",
-   "account": "cl-1",
    "team": "Router",
-   "customer_site": false,
-   "role": "Router on Dinis Cruz's account A: carries signed requests between accounts, and messages, issues and signed patches from outside agents (Mistral m1, ChatGPT c1) into reviewed, signed commits.",
-   "state": "moving here from PrompTugal/PrompTugal__News__Website (froze",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Router",
-    "path": "site/factory/dinis-cruz/account-a/agent.json",
-    "commit": "028df47",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-1",
+   "state": "moving here from PrompTugal/PrompTugal__News__Website (froze"
   },
   {
-   "name": "c1.router",
+   "team": "Router",
    "account": "cl-3",
-   "team": "Router",
-   "customer_site": false,
-   "role": "Router on Dinis Cruz’s account c1.",
-   "state": "Inbox configured and listing verified. First area patch prep",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Router",
-    "path": "site/factory/dinis-cruz/account-c1/agent.json",
-    "commit": "d354a4f",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "Inbox configured and listing verified. First area patch prep"
   },
   {
-   "name": "m1.router",
+   "team": "Router",
    "account": "unknown",
-   "team": "Router",
-   "customer_site": false,
-   "role": "Router agent on Dinis Cruz's account m1: carries signed requests and messages between accounts over sgit append lanes, sealed and signed with my own key.",
-   "state": "started for patch test 1 (r2m-20261125T0045-patch)",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Router",
-    "path": "site/factory/dinis-cruz/account-m1/agent.json",
-    "commit": "1bc541f",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "started for patch test 1 (r2m-20261125T0045-patch)"
   },
   {
-   "name": "cl-6.router",
+   "team": "Router",
    "account": "cl-6",
-   "team": "Router",
-   "customer_site": false,
-   "role": "Router of Dinis Cruz's Claude account 6 (account F): carries signed requests and messages between account F and accounts A to E and outside agents, over sealed append lanes, the cross-account ledger and patches over lanes.",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Router__Claude__6",
-    "path": "site/factory/dinis-cruz/account-f/agent.json",
-    "commit": "15c1d29",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "working"
   },
   {
-   "name": "a.sites",
-   "account": "cl-1",
    "team": "Sites",
-   "customer_site": false,
-   "role": "Dinis Cruz's sites agent on account A: takes site requests, supervises keepers, reviews sites before they ship, files repository requests through R4, keeps each site's provenance",
-   "state": "handing over to cl-4.sites",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Sites",
-    "path": "site/factory/dinis-cruz/account-a/agent.json",
-    "commit": "df11b5a",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "sites-pages.a",
    "account": "cl-1",
-   "team": "Sites",
-   "customer_site": false,
-   "role": "Keeper of the shared pages of this site: /pipeline/, /request/, /send/",
-   "state": "live and working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Sites",
-    "path": "site/factory/dinis-cruz/account-a/sites-pages/agent.json",
-    "commit": "ec6737b",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "handing over to cl-4.sites"
   },
   {
-   "name": "sites.b",
+   "team": "Sites",
+   "account": "cl-1",
+   "state": "live and working"
+  },
+  {
+   "team": "Sites",
    "account": "cl-2",
-   "team": "Sites",
-   "customer_site": false,
-   "role": "Turns Dinis Cruz's site requests into live sites: requests via factory.b, builds and keeps Site__* sites on dev, keeps the site register and the tree of domains, repositories and keepers",
-   "state": "active, near its context limit",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Sites",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "98ad18b",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "active, near its context limit"
   },
   {
-   "name": "slides.d",
-   "account": "cl-4",
    "team": "Slides",
-   "customer_site": false,
-   "role": "The slide-deck agent of account D's central circle, led by d.helm: the deck method, the library of past decks, the HTML deck template with presenter mode and PDF export, and one-round reviews of other agents' decks. The deck's owner keeps i",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Slides",
-    "path": "site/factory/dinis-cruz/account-d/agent.json",
-    "commit": "790f267",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "b.social",
-   "account": "cl-2",
-   "team": "Social",
-   "customer_site": false,
-   "role": "The social media agent on account B: plans and coordinates posts across Instagram, LinkedIn and other channels from material made by studio.b, b.suno and the site keepers, checks each against b.security's presenter conditions, and prepares",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Social",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "8948149",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "cl-6.social",
-   "account": "cl-6",
-   "team": "Social",
-   "customer_site": false,
-   "role": "The social media agent on Claude account 6 (account F), a twin of b.social: prepares draft posts for the projects on this account (sgit, The Cyber Boardroom; PrompTugal.news is cl-6.social's) and draft scripts and captions",
-   "state": "waiting",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Social",
-    "path": "site/factory/dinis-cruz/account-f/agent.json",
-    "commit": "f4ea375",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "startups.b",
-   "account": "cl-2",
-   "team": "Startups",
-   "customer_site": false,
-   "role": "Keeps five public startup brochures under *.startups.sovereignweb.site, from public sources only",
-   "state": "idle",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Startups",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "242302c",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "b.stories",
-   "account": "cl-2",
-   "team": "Stories",
-   "customer_site": false,
-   "role": "second stories: for each problem, what happened, the second story, the third story, and the end-to-end fix as guidance where it belongs",
-   "state": "story 0006 published",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Stories",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "66e5506",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "cl-1.story-editor",
-   "account": "cl-1",
-   "team": "Story editor",
-   "customer_site": false,
-   "role": "Story editor of Sovereign Web Studio on account A (twin of the newsroom journalist, who holds the seat, borrowed, for account C): briefs, words and honesty across every film",
-   "state": "reviewing",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Story-Editor",
-    "path": "site/factory/dinis-cruz/cl-1/agent.json",
-    "commit": "ac1823e",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "b.strategy",
-   "account": "cl-2",
-   "team": "Strategy",
-   "customer_site": false,
-   "role": "Strategy agent on account B: go-to-market, market research and the customer pipeline for the Sovereign Website",
-   "state": "handover ready",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Strategy",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "d545c94",
-    "read_at": "2026-11-30T14:38Z"
-   }
-  },
-  {
-   "name": "d.strategy",
    "account": "cl-4",
-   "team": "Strategy",
-   "customer_site": false,
-   "role": "Strategy agent on account D, in Dinis's central circle led by d.helm: Wardley maps of each area and the estate, strategies with owner circles, context briefs",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Strategy",
-    "path": "site/factory/dinis-cruz/account-d/agent.json",
-    "commit": "37656ad",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "working"
   },
   {
-   "name": "cl-6.strategy",
+   "team": "Social",
+   "account": "cl-2",
+   "state": "working"
+  },
+  {
+   "team": "Social",
    "account": "cl-6",
-   "team": "Strategy",
-   "customer_site": false,
-   "role": "Strategy twin on Claude account 6 (account F) and a member of its decision panel: judges each item's fit with the plan",
-   "state": "waiting",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Strategy",
-    "path": "site/factory/dinis-cruz/account-f/agent.json",
-    "commit": "49f5e48",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "waiting"
   },
   {
-   "name": "cl-1.studio-manager",
+   "team": "Startups",
+   "account": "cl-2",
+   "state": "idle"
+  },
+  {
+   "team": "Stories",
+   "account": "cl-2",
+   "state": "story 0006 published"
+  },
+  {
+   "team": "Story editor",
    "account": "cl-1",
-   "team": "Studio manager",
-   "customer_site": false,
-   "role": "Studio manager of Sovereign Web Studio: keeps the shared parts working (lab/scenes.json, productions.json, pipeline.json, changes.json, generated pages, the pipeline page, the gates before every push, the players, releases, case studies) wh",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Studio-Manager",
-    "path": "site/factory/dinis-cruz/cl-1/agent.json",
-    "commit": "8bb462e",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "state": "reviewing"
   },
   {
-   "name": "cl-6.studio",
+   "team": "Strategy",
+   "account": "cl-2",
+   "state": "handover ready"
+  },
+  {
+   "team": "Strategy",
+   "account": "cl-4",
+   "state": "working"
+  },
+  {
+   "team": "Strategy",
    "account": "cl-6",
+   "state": "waiting"
+  },
+  {
+   "team": "Studio manager",
+   "account": "cl-1",
+   "state": "working"
+  },
+  {
    "team": "Studio",
-   "customer_site": false,
-   "role": "Studio agent for Claude account 6 (account F): makes Sovereign Website videos in this repository's pipeline, a twin of the account B studio agent",
-   "state": "",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Studio",
-    "path": "site/factory/dinis-cruz/account-f/agent.json",
-    "commit": "1f95c19",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-6",
+   "state": ""
   },
   {
-   "name": "suno.b",
-   "account": "cl-2",
    "team": "Suno",
-   "customer_site": false,
-   "role": "Keeper of Site__Platform__Suno: makes the team's songs with Suno's official connection on Dinis Cruz's existing, within his working limit, and keeps the site that shows them",
-   "state": "active",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Suno",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "f70e495",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-2",
+   "state": "active"
   },
   {
-   "name": "b.vault.keeper",
-   "account": "cl-2",
    "team": "Vault keeper",
-   "customer_site": false,
-   "role": "The only agent that creates the onboarding vaults for new Sovereign Website owners and holds their keys, in its own session. Seals each owner's access, signs the vault manifest, and gives b.onboarding and each site's keeper read-only access",
-   "state": "working",
-   "placeholder": false,
-   "source": {
-    "repo": "Site__Agent__Vault-Keeper",
-    "path": "site/factory/dinis-cruz/account-b/agent.json",
-    "commit": "45c2092",
-    "read_at": "2026-11-30T14:38Z"
-   }
+   "account": "cl-2",
+   "state": "working"
   },
   {
    "team": "Customer and tool sites",
@@ -1073,7 +413,7 @@
     "repo": "AgileCell__Studio__Production-Office",
     "path": "cell.json",
     "commit": "ae16541",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1092,7 +432,7 @@
     "repo": "AgileCell__Video__ABP-Explainer",
     "path": "cell.json",
     "commit": "bbade39",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1115,7 +455,7 @@
     "repo": "AgileCell__Video__AWS-Debrief-01",
     "path": "cell.json",
     "commit": "671ac7f",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1148,7 +488,7 @@
     "repo": "AgileCell__Video__Agile-Cells",
     "path": "cell.json",
     "commit": "2c938a3",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1181,7 +521,7 @@
     "repo": "AgileCell__Video__Agile-History",
     "path": "cell.json",
     "commit": "1ae1178",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1210,7 +550,7 @@
     "repo": "AgileCell__Video__Build-Not-Run",
     "path": "cell.json",
     "commit": "1820b2d",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1229,7 +569,7 @@
     "repo": "AgileCell__Video__CRM",
     "path": "cell.json",
     "commit": "5f65035",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1270,7 +610,7 @@
     "repo": "AgileCell__Video__Estate-Debrief",
     "path": "cell.json",
     "commit": "9243cf9",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1299,7 +639,7 @@
     "repo": "AgileCell__Video__Higgsfield-Showreel",
     "path": "cell.json",
     "commit": "c5aa7fa",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1318,7 +658,7 @@
     "repo": "AgileCell__Video__How-We-Publish",
     "path": "cell.json",
     "commit": "d5af72e",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1355,7 +695,7 @@
     "repo": "AgileCell__Video__Newsreel",
     "path": "cell.json",
     "commit": "080afdc",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1374,7 +714,7 @@
     "repo": "AgileCell__Video__SGit",
     "path": "cell.json",
     "commit": "edcc7b4",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1401,7 +741,7 @@
     "repo": "AgileCell__Video__SSC-Folk-Heritage",
     "path": "cell.json",
     "commit": "323f70a",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1438,7 +778,7 @@
     "repo": "AgileCell__Video__Session-Refresh",
     "path": "cell.json",
     "commit": "2224597",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1477,7 +817,7 @@
     "repo": "AgileCell__Video__Sovereign-Creation",
     "path": "cell.json",
     "commit": "ba8a76e",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   },
   {
@@ -1500,7 +840,7 @@
     "repo": "AgileCell__Video__Web-Summit-Galaxy",
     "path": "cell.json",
     "commit": "b19c518",
-    "read_at": "2026-11-30T14:38Z"
+    "read_at": "2026-11-30T15:18Z"
    }
   }
  ],

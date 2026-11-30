@@ -6,12 +6,16 @@
    "title": "Account B's draft behaviour policies",
    "kind": "decide",
    "from": "maestro note",
-   "context": "cl-2.abp drafted Agent Behaviour Policies for account B; the maestro's note counts 22 agents. They are data only.",
+   "context": "cl-2.abp drafted Agent Behaviour Policies for account B. Its now.md says 22 agents from the maestro's today page plus itself; the file, updated 30 Nov 00:45, holds more roles, and no file says how they relate. They are data only.",
    "why_dinis": "The policies file says none is enforced until you say so, in cl-2.abp's session.",
    "options": [
     {
-     "choice": "Say which policies to enforce, and in which mode",
-     "then": "Our reading: those policies are enforced and the rest stay drafts."
+     "choice": "Say which of the policies to enforce",
+     "then": "Our reading: those are enforced and the rest stay drafts. The file defines no modes yet."
+    },
+    {
+     "choice": "Ask cl-2.abp to define enforcement modes first",
+     "then": "Our reading: nothing is enforced until modes exist. The maestro's note asks 'in which mode', but no file defines any."
     },
     {
      "choice": "Leave them as drafts",
@@ -41,6 +45,10 @@
     [
      "Site__Agent__ABP",
      "site/factory/dinis-cruz/account-b/policies/README.md"
+    ],
+    [
+     "Site__Agent__ABP",
+     "site/factory/dinis-cruz/account-b/now.md"
     ]
    ],
    "check": [

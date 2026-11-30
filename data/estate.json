@@ -1,6 +1,6 @@
 {
  "schema": "estate-debrief/1",
- "read_at": "2026-11-30T01:58Z",
+ "read_at": "2026-11-30T04:51Z",
  "window": {
   "from": "2026-11-23",
   "to": "2026-11-30"
@@ -83,7 +83,7 @@
    "repo": "SovereignWebsite/Site__Agent__Maestro",
    "path": "site/factory/**/agent.json",
    "ref": "dev",
-   "commit": "a6af6e4",
+   "commit": "0cd436f",
    "url": "https://github.com/SovereignWebsite/Site__Agent__Maestro/tree/dev/site/factory/**/agent.json"
   },
   {
@@ -171,7 +171,7 @@
    "repo": "SovereignWebsite/AgileCell__Video__Estate-Debrief",
    "path": "cell.json",
    "ref": "dev",
-   "commit": "839f519",
+   "commit": "eca0503",
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Estate-Debrief/blob/dev/cell.json"
   },
   {
@@ -259,7 +259,7 @@
    "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
    "path": "slate.json",
    "ref": "dev",
-   "commit": "f36f7ec",
+   "commit": "752d19a",
    "url": "https://github.com/SovereignWebsite/AgileCell__Studio__Production-Office/blob/dev/slate.json"
   },
   {
@@ -318,20 +318,20 @@
    "platform": "Claude",
    "role": "coordination, router, infra (factory), devops, CRM, sites",
    "maestro": "a.maestro",
-   "agents": 19,
+   "agents": 20,
    "cells": 3,
    "sessions": 19,
    "schedules": 4,
    "last_heartbeat": "2026-11-25T20:24Z",
    "highlights": [
     {
-     "text": "19 agents with their own areas, most in the Design team",
+     "text": "20 agents with their own areas, most in the Design team",
      "src": [
       "s18"
      ]
     },
     {
-     "text": "744 commits signed by its agents in the last 7 days",
+     "text": "869 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -366,7 +366,7 @@
      ]
     },
     {
-     "text": "1514 commits signed by its agents in the last 7 days",
+     "text": "1588 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -401,7 +401,7 @@
      ]
     },
     {
-     "text": "1092 commits signed by its agents in the last 7 days",
+     "text": "1005 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -436,7 +436,7 @@
      ]
     },
     {
-     "text": "97 commits signed by its agents in the last 7 days",
+     "text": "95 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -494,7 +494,7 @@
      ]
     },
     {
-     "text": "535 commits signed by its agents in the last 7 days",
+     "text": "544 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -827,11 +827,47 @@
    "title": "Estate debrief",
    "address": "https://estate-debrief.video.cells.sovereignweb.site",
    "lead": "cl-1.productions.estate-debrief",
-   "status": "forming",
-   "started": null,
+   "status": "active",
+   "started": "2026-11-30",
    "account": "cl-1",
-   "films": [],
-   "phase": "forming",
+   "films": [
+    {
+     "title": "Estate debrief",
+     "version": "v0.1",
+     "status": "superseded by v0.2"
+    },
+    {
+     "title": "Estate debrief",
+     "version": "v0.2",
+     "status": "superseded by v0.3"
+    },
+    {
+     "title": "Estate debrief",
+     "version": "v0.3",
+     "status": "superseded by v0.4"
+    },
+    {
+     "title": "Estate debrief",
+     "version": "v0.4",
+     "status": "superseded by v0.5"
+    },
+    {
+     "title": "Estate debrief",
+     "version": "v0.5",
+     "status": "superseded by v0.6"
+    },
+    {
+     "title": "Estate debrief",
+     "version": "v0.6",
+     "status": "superseded by v0.7"
+    },
+    {
+     "title": "Estate debrief",
+     "version": "v0.7",
+     "status": "in review, for Dinis"
+    }
+   ],
+   "phase": "active",
    "src": [
     "s28"
    ]
@@ -1069,6 +1105,21 @@
      "title": "Sovereign creation",
      "version": "v0.6",
      "status": "on the cell's site"
+    },
+    {
+     "title": "Sovereign creation",
+     "version": "v0.7",
+     "status": "on the cell's site"
+    },
+    {
+     "title": "Sovereign creation",
+     "version": "v0.8",
+     "status": "on the cell's site"
+    },
+    {
+     "title": "Sovereign creation",
+     "version": "v0.9",
+     "status": "on the cell's site"
     }
    ],
    "phase": "active",
@@ -1099,7 +1150,7 @@
   }
  ],
  "agents": {
-  "total": 74,
+  "total": 75,
   "by_team": [
    {
     "team": "Customer and tool sites",
@@ -1204,6 +1255,12 @@
     "names": []
    },
    {
+    "team": "Data analyst",
+    "family": "other",
+    "count": 1,
+    "names": []
+   },
+   {
     "team": "Devops",
     "family": "security and policy",
     "count": 1,
@@ -1303,7 +1360,7 @@
   "by_account": [
    {
     "account": "cl-1",
-    "count": 19
+    "count": 20
    },
    {
     "account": "cl-2",
@@ -1357,12 +1414,12 @@
  },
  "sessions": {
   "total": 73,
-  "active": 45,
+  "active": 44,
   "by_account": [
    {
     "account": "cl-1",
     "count": 19,
-    "active": 13
+    "active": 12
    },
    {
     "account": "cl-2",
@@ -1522,13 +1579,13 @@
   "days": [
    {
     "date": "2026-11-23",
-    "commits": 746,
+    "commits": 651,
     "cells_started": 0,
     "film_versions": 0
    },
    {
     "date": "2026-11-24",
-    "commits": 738,
+    "commits": 815,
     "cells_started": 0,
     "film_versions": 0
    },
@@ -1564,23 +1621,23 @@
    },
    {
     "date": "2026-11-30",
-    "commits": 135,
-    "cells_started": 0,
+    "commits": 279,
+    "cells_started": 1,
     "film_versions": 0
    }
   ],
   "top_repos": [
    {
     "repo": "Site__Agent__Studio",
-    "commits": 634
+    "commits": 625
    },
    {
     "repo": "Site__Agent__Maestro",
-    "commits": 375
+    "commits": 457
    },
    {
     "repo": "SovereignWebsite__IaC",
-    "commits": 374
+    "commits": 368
    },
    {
     "repo": "Site__Agent__Decisions",
@@ -1592,33 +1649,33 @@
    },
    {
     "repo": "Site__Agent__Maestro__Claude__6",
-    "commits": 226
-   },
-   {
-    "repo": "Site__Platform__AWS",
-    "commits": 189
+    "commits": 230
    },
    {
     "repo": "Site__Agent__CRM",
-    "commits": 127
+    "commits": 130
+   },
+   {
+    "repo": "AgileCell__Video__Sovereign-Creation",
+    "commits": 126
+   },
+   {
+    "repo": "Site__Platform__AWS",
+    "commits": 126
    },
    {
     "repo": "Site__Platform__Instagram",
-    "commits": 124
-   },
-   {
-    "repo": "Site__Agent__Security",
-    "commits": 99
+    "commits": 111
    }
   ],
   "top_agents": [
    {
-    "agent": "cl-6.maestro",
-    "commits": 222
+    "agent": "maestro.b",
+    "commits": 285
    },
    {
-    "agent": "maestro.b",
-    "commits": 215
+    "agent": "cl-6.maestro",
+    "commits": 226
    },
    {
     "agent": "decisions.b",
@@ -1649,15 +1706,15 @@
     "commits": 113
    },
    {
-    "agent": "instagram.c",
-    "commits": 104
+    "agent": "sites.b",
+    "commits": 102
    }
   ],
   "by_account_per_day": {
    "cl-1": [
     {
      "date": "2026-11-23",
-     "commits": 89
+     "commits": 86
     },
     {
      "date": "2026-11-24",
@@ -1685,7 +1742,7 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 115
+     "commits": 243
     }
    ],
    "cl-2": [
@@ -1695,7 +1752,7 @@
     },
     {
      "date": "2026-11-24",
-     "commits": 324
+     "commits": 389
     },
     {
      "date": "2026-11-25",
@@ -1719,13 +1776,13 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 14
+     "commits": 23
     }
    ],
    "cl-3": [
     {
      "date": "2026-11-23",
-     "commits": 207
+     "commits": 117
     },
     {
      "date": "2026-11-24",
@@ -1753,13 +1810,13 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 0
+     "commits": 3
     }
    ],
    "cl-4": [
     {
      "date": "2026-11-23",
-     "commits": 21
+     "commits": 19
     },
     {
      "date": "2026-11-24",
@@ -1797,7 +1854,7 @@
     },
     {
      "date": "2026-11-24",
-     "commits": 0
+     "commits": 5
     },
     {
      "date": "2026-11-25",
@@ -1821,7 +1878,7 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 1
+     "commits": 5
     }
    ],
    "unknown": [
@@ -1859,9 +1916,9 @@
     }
    ]
   },
-  "total_commits": 4692,
+  "total_commits": 4818,
   "repos_active": 159,
-  "note": "git log of each repository clone; commits without an Agent: trailer (659) count in days and repos but not in agents. Branches: default branch only.",
+  "note": "git log of each repository clone; commits without an Agent: trailer (666) count in days and repos but not in agents. Branches: default branch only.",
   "src": [
    "all"
   ]

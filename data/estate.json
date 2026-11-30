@@ -1,6 +1,6 @@
 {
  "schema": "estate-debrief/1",
- "read_at": "2026-11-30T14:19Z",
+ "read_at": "2026-11-30T14:38Z",
  "window": {
   "from": "2026-11-23",
   "to": "2026-11-30"
@@ -339,7 +339,7 @@
      ]
     },
     {
-     "text": "875 commits signed by its agents in the last 7 days",
+     "text": "930 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -374,7 +374,7 @@
      ]
     },
     {
-     "text": "1509 commits signed by its agents in the last 7 days",
+     "text": "1605 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -409,7 +409,7 @@
      ]
     },
     {
-     "text": "1081 commits signed by its agents in the last 7 days",
+     "text": "1270 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -444,7 +444,7 @@
      ]
     },
     {
-     "text": "86 commits signed by its agents in the last 7 days",
+     "text": "104 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -1617,7 +1617,7 @@
   "days": [
    {
     "date": "2026-11-23",
-    "commits": 450,
+    "commits": 788,
     "cells_started": 0,
     "film_versions": 0
    },
@@ -1659,7 +1659,7 @@
    },
    {
     "date": "2026-11-30",
-    "commits": 570,
+    "commits": 592,
     "cells_started": 1,
     "film_versions": 8
    }
@@ -1667,7 +1667,7 @@
   "top_repos": [
    {
     "repo": "Site__Agent__Studio",
-    "commits": 808
+    "commits": 827
    },
    {
     "repo": "Site__Agent__Maestro",
@@ -1675,7 +1675,7 @@
    },
    {
     "repo": "SovereignWebsite__IaC",
-    "commits": 333
+    "commits": 389
    },
    {
     "repo": "Site__Agent__Decisions",
@@ -1683,27 +1683,27 @@
    },
    {
     "repo": "Site__Agent__Design",
-    "commits": 247
+    "commits": 282
    },
    {
     "repo": "Site__Agent__Maestro__Claude__6",
     "commits": 236
    },
    {
+    "repo": "Site__Platform__AWS",
+    "commits": 201
+   },
+   {
+    "repo": "Site__Platform__Instagram",
+    "commits": 140
+   },
+   {
     "repo": "AgileCell__Video__Sovereign-Creation",
-    "commits": 130
+    "commits": 133
    },
    {
     "repo": "Site__Agent__CRM",
     "commits": 130
-   },
-   {
-    "repo": "Site__Agent__Security",
-    "commits": 99
-   },
-   {
-    "repo": "Site__Platform__Instagram",
-    "commits": 97
    }
   ],
   "top_agents": [
@@ -1717,7 +1717,7 @@
    },
    {
     "agent": "decisions.b",
-    "commits": 208
+    "commits": 209
    },
    {
     "agent": "c.productions",
@@ -1728,31 +1728,31 @@
     "commits": 146
    },
    {
-    "agent": "suno.b",
-    "commits": 116
+    "agent": "design.b.rounds",
+    "commits": 129
    },
    {
     "agent": "conductor.b",
-    "commits": 109
+    "commits": 124
    },
    {
-    "agent": "c.newsreel",
-    "commits": 108
+    "agent": "startups.b",
+    "commits": 124
    },
    {
-    "agent": "design.b.rounds",
-    "commits": 104
+    "agent": "instagram.c",
+    "commits": 118
    },
    {
-    "agent": "sites.b",
-    "commits": 98
+    "agent": "suno.b",
+    "commits": 117
    }
   ],
   "by_account_per_day": {
    "cl-1": [
     {
      "date": "2026-11-23",
-     "commits": 56
+     "commits": 89
     },
     {
      "date": "2026-11-24",
@@ -1780,13 +1780,13 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 279
+     "commits": 301
     }
    ],
    "cl-2": [
     {
      "date": "2026-11-23",
-     "commits": 326
+     "commits": 422
     },
     {
      "date": "2026-11-24",
@@ -1820,7 +1820,7 @@
    "cl-3": [
     {
      "date": "2026-11-23",
-     "commits": 49
+     "commits": 238
     },
     {
      "date": "2026-11-24",
@@ -1854,7 +1854,7 @@
    "cl-4": [
     {
      "date": "2026-11-23",
-     "commits": 9
+     "commits": 27
     },
     {
      "date": "2026-11-24",
@@ -1954,9 +1954,9 @@
     }
    ]
   },
-  "total_commits": 4908,
+  "total_commits": 5268,
   "repos_active": 159,
-  "note": "git log of each repository clone; commits without an Agent: trailer (679) count in days and repos but not in agents. Branches: default branch only.",
+  "note": "git log of the default branch in a full-history clone, committer date in UTC; commits without an Agent: trailer (681) count in days and repos but not in agents. Branches: default branch only. Basis change on 30 Nov, after 14:19 UTC: earlier versions counted from shallow clones, which cut history at the first old-dated commit and undercounted (and varied with when they were cloned); from this version the counts come from full-history clones, so 23 to 29 Nov reads higher and steadier than the 4,539 and 4,338 shown before.",
   "src": [
    "all"
   ]

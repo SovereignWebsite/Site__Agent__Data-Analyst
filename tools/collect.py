@@ -214,14 +214,24 @@ since = (NOW - datetime.timedelta(days=A.days)).strftime('%Y-%m-%d')
 per_day, per_repo, per_agent, per_acc_day = collections.Counter(), collections.Counter(), collections.Counter(), collections.defaultdict(collections.Counter)
 unsigned = 0
 dirs = sorted({x['repo'] for x in INV} | {'Site__Agent__Maestro', 'SovereignWebsite__IaC'} | ({'PrompTugal__News__Website'} if os.path.isdir(f'{SRC}/PrompTugal__News__Website') else set()))
+# Full history in blobless bare clones: shallow clones undercount (they cut at the first old-dated commit), so the
+# commit counts come from these, never from the working clones.
+from concurrent.futures import ThreadPoolExecutor
+LOGS = f'{SRC}/_logs'; os.makedirs(LOGS, exist_ok=True)
+def get_log(r):
+    p = f'{LOGS}/{r}.git'
+    if os.path.isdir(p): sh(['git', 'fetch', '-q', '--prune', 'origin', '+refs/heads/*:refs/heads/*'], cwd=p) if A.fetch else None
+    else: sh(['git', 'clone', '-q', '--bare', '--filter=blob:none', ORG + r, p])
+    return r
+with ThreadPoolExecutor(8) as ex_: list(ex_.map(get_log, dirs))
 for r in dirs:
-    p = f'{SRC}/{r}'
+    p = f'{LOGS}/{r}.git'
     if not os.path.isdir(p): continue
-    out = sh(['git', 'log', f'--since={since}', '--format=%cI%x1f%(trailers:key=Agent,valueonly,separator=;)'], cwd=p)
+    out = sh(['git', 'log', f'--since={since}T00:00:00Z', '--format=%ct%x1f%(trailers:key=Agent,valueonly,separator=;)'], cwd=p)
     for line in out.splitlines():
         ts, _, tr = line.partition('\x1f')
         if not ts: continue
-        d = ts[:10]
+        d = datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc).strftime('%Y-%m-%d')
         per_day[d] += 1; per_repo[r] += 1
         names = [clean_name(t) for t in tr.split(';') if t.strip() and '@' in t or re.match(r'[\w.-]+$', t.strip() or ' ')]
         names = [n for n in names if n and not re.search(r'[\s/]', n) and not re.match(r'.+\.(com|org|ai)$', n)]
@@ -241,7 +251,7 @@ activity = {'window': {'from': since, 'to': NOW.strftime('%Y-%m-%d')}, 'total_co
             'commits_without_agent_trailer': unsigned,
             'cells_started_per_day': [{'date': d, 'cells': sum(1 for c in cells if c['started'] == d)} for d in days],
             'film_versions': {c['repo']: c['versions'] for c in cells if c['versions']},
-            'method': 'git log of each repository clone (shallow, window plus 2 days), commit date in UTC, Agent: trailer value with the host part removed.',
+            'method': 'git log of the default branch of a full-history blobless clone of each repository; committer date in UTC; Agent: trailer value with the host part removed.',
             'source': {'repo': 'all repositories in repositories.items plus Site__Agent__Maestro and SovereignWebsite__IaC', 'path': 'git log', 'read_at': READ_AT}}
 
 # ---------- waiting on Dinis ----------
@@ -464,7 +474,7 @@ est = {'schema': 'estate-debrief/1', 'read_at': READ_AT, 'window': {'from': acti
        'activity': {'days': act_days, 'top_repos': [{'repo': x['repo'], 'commits': x['commits']} for x in activity['per_repo_top'][:10] if not mask_repo(x['repo']).startswith('a customer')],
                     'top_agents': [{'agent': x['agent'], 'commits': x['commits']} for x in activity['per_agent_top'][:10]],
                     'by_account_per_day': activity['per_account_per_day'], 'total_commits': activity['total_commits'], 'repos_active': activity['repos_active'],
-                    'note': 'git log of each repository clone; commits without an Agent: trailer (' + str(activity['commits_without_agent_trailer']) + ') count in days and repos but not in agents. Branches: default branch only.', 'src': ['all']},
+                    'note': 'git log of the default branch in a full-history clone, committer date in UTC; commits without an Agent: trailer (' + str(activity['commits_without_agent_trailer']) + ') count in days and repos but not in agents. Branches: default branch only. Basis change on 30 Nov, after 14:19 UTC: earlier versions counted from shallow clones, which cut history at the first old-dated commit and undercounted (and varied with when they were cloned); from this version the counts come from full-history clones, so 23 to 29 Nov reads higher and steadier than the 4,539 and 4,338 shown before.', 'src': ['all']},
        'waiting_on_dinis': wait10, 'waiting_order': 'ordered by how many things each answer names as waiting, not by priority (counts taken from what each source names: agents, films, questions or repositories); ties newest first', 'waiting_dropped_as_answered_or_unreachable': dropped_asks, 'excluded': ex_list}
 for (repo, path), i in sorted(sid.items(), key=lambda t: t[1]):
     real_path = path and '*' not in path

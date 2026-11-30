@@ -1,6 +1,6 @@
 {
  "schema": "estate-debrief/1",
- "read_at": "2026-11-30T01:25Z",
+ "read_at": "2026-11-30T01:31Z",
  "window": {
   "from": "2026-11-23",
   "to": "2026-11-30"
@@ -227,7 +227,7 @@
      ]
     },
     {
-     "text": "718 commits signed by its agents in the last 7 days",
+     "text": "744 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -262,7 +262,7 @@
      ]
     },
     {
-     "text": "1516 commits signed by its agents in the last 7 days",
+     "text": "1514 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -297,7 +297,7 @@
      ]
     },
     {
-     "text": "1104 commits signed by its agents in the last 7 days",
+     "text": "1103 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -587,32 +587,32 @@
     {
      "title": "Agile Cells",
      "version": "v0.1",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Agile Cells",
      "version": "v0.2",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Agile Cells",
      "version": "v0.3",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Agile Cells",
      "version": "v0.4",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Agile Cells",
      "version": "v0.5",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Agile Cells",
      "version": "v0.6",
-     "status": "case study (finished)"
+     "status": "review"
     }
    ],
    "phase": "finished",
@@ -633,27 +633,32 @@
     {
      "title": "Agile history",
      "version": "v0.1",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Agile history",
      "version": "v0.2",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Agile history",
      "version": "v0.3",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Agile history",
      "version": "v0.4",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Agile history",
      "version": "v0.5",
-     "status": "case study (finished)"
+     "status": "review"
+    },
+    {
+     "title": "Agile history",
+     "version": "v0.6",
+     "status": "review"
     }
    ],
    "phase": "finished",
@@ -674,22 +679,22 @@
     {
      "title": "Build, not run",
      "version": "v0.1",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Build, not run",
      "version": "v0.2",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Build, not run",
      "version": "v0.3",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "Build, not run",
      "version": "v0.4",
-     "status": "case study (finished)"
+     "status": "review"
     }
    ],
    "phase": "finished",
@@ -740,22 +745,22 @@
     {
      "title": "Higgsfield showreel",
      "version": "v0.1",
-     "status": "building"
+     "status": "review"
     },
     {
      "title": "Higgsfield showreel",
      "version": "v0.2",
-     "status": "building"
+     "status": "review"
     },
     {
      "title": "Higgsfield showreel",
      "version": "v0.3",
-     "status": "building"
+     "status": "review"
     },
     {
      "title": "Higgsfield showreel",
      "version": "v0.4",
-     "status": "building"
+     "status": "review"
     }
    ],
    "phase": "active",
@@ -791,27 +796,27 @@
     {
      "title": "Newsreel",
      "version": "v0.1",
-     "status": "running"
+     "status": "review"
     },
     {
      "title": "Newsreel",
      "version": "v0.2",
-     "status": "running"
+     "status": "review"
     },
     {
      "title": "Newsreel",
      "version": "v0.3",
-     "status": "running"
+     "status": "review"
     },
     {
      "title": "Newsreel",
      "version": "v0.4",
-     "status": "running"
+     "status": "review"
     },
     {
      "title": "Newsreel",
      "version": "v0.5",
-     "status": "running"
+     "status": "review"
     }
    ],
    "phase": "active",
@@ -843,7 +848,23 @@
    "status": "sprint S1",
    "started": "2026-11-29",
    "account": "cl-3",
-   "films": [],
+   "films": [
+    {
+     "title": "SSC folk heritage",
+     "version": "v0.1",
+     "status": "on the cell's site"
+    },
+    {
+     "title": "SSC folk heritage",
+     "version": "v0.3",
+     "status": "on the cell's site"
+    },
+    {
+     "title": "SSC folk heritage",
+     "version": "v0.5",
+     "status": "on the cell's site"
+    }
+   ],
    "phase": "active",
    "src": [
     "s20"
@@ -862,42 +883,42 @@
     {
      "title": "How we refresh a session",
      "version": "v0.1",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "How we refresh a session",
      "version": "v0.2",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "How we refresh a session",
      "version": "v0.3",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "How we refresh a session",
      "version": "v0.4",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "How we refresh a session",
      "version": "v0.5",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "How we refresh a session",
      "version": "v0.6",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "How we refresh a session",
      "version": "v0.7",
-     "status": "case study (finished)"
+     "status": "review"
     },
     {
      "title": "How we refresh a session",
      "version": "v0.8",
-     "status": "case study (finished)"
+     "status": "review"
     }
    ],
    "phase": "finished",
@@ -914,7 +935,38 @@
    "status": "sprint S1",
    "started": "2026-11-29",
    "account": "cl-1",
-   "films": [],
+   "films": [
+    {
+     "title": "Sovereign creation",
+     "version": "v0.1",
+     "status": "on the cell's site"
+    },
+    {
+     "title": "Sovereign creation",
+     "version": "v0.2",
+     "status": "on the cell's site"
+    },
+    {
+     "title": "Sovereign creation",
+     "version": "v0.3",
+     "status": "on the cell's site"
+    },
+    {
+     "title": "Sovereign creation",
+     "version": "v0.4",
+     "status": "on the cell's site"
+    },
+    {
+     "title": "Sovereign creation",
+     "version": "v0.5",
+     "status": "on the cell's site"
+    },
+    {
+     "title": "Sovereign creation",
+     "version": "v0.6",
+     "status": "on the cell's site"
+    }
+   ],
    "phase": "active",
    "src": [
     "s22"
@@ -933,7 +985,7 @@
     {
      "title": "Web Summit galaxy",
      "version": "v0.1",
-     "status": "dormant (v0.1, never reviewed; predates the cover, captions and safe area)"
+     "status": "review"
     }
    ],
    "phase": "dormant",
@@ -1257,6 +1309,11 @@
     "account": "gem-1",
     "count": 0,
     "active": 0
+   },
+   {
+    "account": "unknown",
+    "count": 1,
+    "active": 0
    }
   ],
   "how_counted": "one session per agent area that names a session; written by the agents, not read from Claude, so a session that stopped without updating its area still counts",
@@ -1361,7 +1418,7 @@
   "days": [
    {
     "date": "2026-11-23",
-    "commits": 760,
+    "commits": 757,
     "cells_started": 0,
     "film_versions": 0
    },
@@ -1403,7 +1460,7 @@
    },
    {
     "date": "2026-11-30",
-    "commits": 109,
+    "commits": 135,
     "cells_started": 0,
     "film_versions": 0
    }
@@ -1414,11 +1471,11 @@
     "commits": 634
    },
    {
-    "repo": "SovereignWebsite__IaC",
-    "commits": 377
+    "repo": "Site__Agent__Maestro",
+    "commits": 375
    },
    {
-    "repo": "Site__Agent__Maestro",
+    "repo": "SovereignWebsite__IaC",
     "commits": 375
    },
    {
@@ -1435,7 +1492,7 @@
    },
    {
     "repo": "Site__Platform__AWS",
-    "commits": 192
+    "commits": 191
    },
    {
     "repo": "Site__Platform__Instagram",
@@ -1481,11 +1538,11 @@
    },
    {
     "agent": "conductor.b",
-    "commits": 123
+    "commits": 122
    },
    {
     "agent": "suno.b",
-    "commits": 114
+    "commits": 113
    },
    {
     "agent": "instagram.c",
@@ -1524,13 +1581,13 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 89
+     "commits": 115
     }
    ],
    "cl-2": [
     {
      "date": "2026-11-23",
-     "commits": 421
+     "commits": 419
     },
     {
      "date": "2026-11-24",
@@ -1564,7 +1621,7 @@
    "cl-3": [
     {
      "date": "2026-11-23",
-     "commits": 219
+     "commits": 218
     },
     {
      "date": "2026-11-24",
@@ -1698,7 +1755,7 @@
     }
    ]
   },
-  "total_commits": 4680,
+  "total_commits": 4703,
   "repos_active": 159,
   "note": "git log of each repository clone; commits without an Agent: trailer (659) count in days and repos but not in agents. Branches: default branch only.",
   "src": [

@@ -178,15 +178,26 @@ cells = []
 for f in sorted(glob.glob(f'{SRC}/AgileCell__*/cell.json')):
     repo = f.split('/')[-2]; j = jl(f); note_src(repo)
     name = j.get('name', '')
-    vers = []
-    for d in glob.glob(f'{studio}/{name}*/v*') + glob.glob(f'{studio}/*/{name}/v*'):
-        if os.path.isdir(d) and re.search(r'/v[\d.]+$', d): vers.append(d.split('/')[-1])
-    if isinstance(j.get('versions'), list): vers += [str(v.get('version', v) if isinstance(v, dict) else v) for v in j['versions']]
-    if j.get('current'): vers.append(str(j['current']) if not isinstance(j['current'], dict) else str(j['current'].get('version', '')))
-    vers = sorted({v for v in vers if v})
+    vmap = {}
+    def addv(v, st):
+        v = re.sub(r'-(horizontal|vertical)$', '', str(v))
+        if re.match(r'v\d+(\.\d+)*$', v) and (v not in vmap or (st and not vmap[v])): vmap[v] = st or vmap.get(v)
+    for d in glob.glob(f'{SRC}/{repo}/site/video/v*'):
+        if os.path.isdir(d): addv(os.path.basename(d), None)
+    for pj in glob.glob(f'{studio}/{name}/production.json') + glob.glob(f'{studio}/*/{name}/production.json'):
+        pjd = jl(pj) or {}
+        for v in pjd.get('versions', []):
+            if isinstance(v, dict): addv(v.get('version'), v.get('status'))
+    if isinstance(j.get('versions'), list):
+        for v in j['versions']:
+            if isinstance(v, dict): addv(v.get('version'), v.get('status'))
+            else: addv(v, None)
+    if isinstance(j.get('current'), dict): addv(j['current'].get('version'), str(j['current'].get('state', '')).split(':')[0] or None)
+    vers = sorted(vmap, key=lambda v: [int(x) for x in v[1:].split('.')])
+    vstat = {v: (vmap[v] or "on the cell's site") for v in vers}
     cells.append({'repo': repo, 'title': j.get('title'), 'topic': j.get('topic'), 'lead': clean_name(j.get('lead', '')),
                   'status': j.get('status'), 'started': j.get('started') or None, 'ends': j.get('ends') or None,
-                  'versions': vers, 'address': j.get('address'), 'description': scrub(j.get('description')),
+                  'versions': vers, 'version_status': vstat, 'address': j.get('address'), 'description': scrub(j.get('description')),
                   'source': src(repo, 'cell.json')})
 
 # ---------- repositories ----------
@@ -410,13 +421,13 @@ ex_list = [{'kind': k, 'count': n} for k, n in sorted(excl.items())]
 est = {'schema': 'estate-debrief/1', 'read_at': READ_AT, 'window': {'from': activity['window']['from'], 'to': activity['window']['to']},
        'sources': [], 'accounts': [account_row(a) for a in accounts],
        'cells': [{'name': c['repo'], 'topic': c['topic'], 'title': c['title'], 'address': c['address'], 'lead': c['lead'], 'status': c['status'],
-                  'started': c['started'], 'account': account_of(c['lead']), 'films': [{'title': c['title'], 'version': v, 'status': c['status']} for v in c['versions']],
+                  'started': c['started'], 'account': account_of(c['lead']), 'films': [{'title': c['title'], 'version': v, 'status': c['version_status'][v]} for v in c['versions']],
                   'phase': phase_of(c['status'] or ''), 'src': [S(c['repo'], 'cell.json')]} for c in cells],
        'agents': {'total': len(real), 'by_team': [{'team': t, 'family': family_of(t), 'count': len(n), 'names': []} for t, n in sorted(team_names.items(), key=lambda kv: -len(kv[1]))],
                   'by_account': [{'account': a['id'], 'count': sum(1 for g in real if g['account'] == a['id'])} for a in accounts] + ([{'account': 'unknown', 'count': sum(1 for g in real if g['account'] == 'unknown')}] if any(g['account'] == 'unknown' for g in real) else []),
                   'note': 'Agents with an agent.json in a public area, placeholders excluded; team is the seat repository; role text as written is in data/agents.json. Seats of customer and tool sites are folded into one team; counts and families only, no names.', 'src': [S('Site__Agent__Maestro', MA)]},
        'sessions': {'total': sum(1 for g in real if g['has_session']), 'active': sum(1 for g in real if g['has_session'] and re.match(r'working|active|waiting|setting|starting|live|cell running|set up', g['state'])),
-                    'by_account': [{'account': a['id'], 'count': sum(1 for g in real if g['account'] == a['id'] and g['has_session']), 'active': sum(1 for g in real if g['account'] == a['id'] and g['has_session'] and re.match(r'working|active|waiting|setting|starting|live|cell running|set up', g['state']))} for a in accounts],
+                    'by_account': [{'account': aid, 'count': sum(1 for g in real if g['account'] == aid and g['has_session']), 'active': sum(1 for g in real if g['account'] == aid and g['has_session'] and re.match(r'working|active|waiting|setting|starting|live|cell running|set up', g['state']))} for aid in [a['id'] for a in accounts] + ['unknown']],
                     'how_counted': 'one session per agent area that names a session; written by the agents, not read from Claude, so a session that stopped without updating its area still counts', 'src': [S('Site__Agent__Maestro', MA)]},
        'schedules': {'total': schedules['total'], 'by_rhythm': [{'rhythm': k, 'count': v} for k, v in by_rhythm.most_common()],
                      'by_account': [{'account': k, 'count': len(v)} for k, v in sorted(sched_by_acc.items())],

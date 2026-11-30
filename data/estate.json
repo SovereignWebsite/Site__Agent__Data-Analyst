@@ -1,6 +1,6 @@
 {
  "schema": "estate-debrief/1",
- "read_at": "2026-11-30T01:11Z",
+ "read_at": "2026-11-30T01:25Z",
  "window": {
   "from": "2026-11-23",
   "to": "2026-11-30"
@@ -16,6 +16,22 @@
   },
   {
    "id": "s10",
+   "repo": "SovereignWebsite/AgileCell__Video__AWS-Debrief-01",
+   "path": "cell.json",
+   "ref": "dev",
+   "commit": "671ac7f",
+   "url": "https://github.com/SovereignWebsite/AgileCell__Video__AWS-Debrief-01/blob/dev/cell.json"
+  },
+  {
+   "id": "s11",
+   "repo": "SovereignWebsite/AgileCell__Video__Agile-Cells",
+   "path": "cell.json",
+   "ref": "dev",
+   "commit": "2c938a3",
+   "url": "https://github.com/SovereignWebsite/AgileCell__Video__Agile-Cells/blob/dev/cell.json"
+  },
+  {
+   "id": "s12",
    "repo": "SovereignWebsite/AgileCell__Video__Agile-History",
    "path": "cell.json",
    "ref": "dev",
@@ -23,7 +39,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Agile-History/blob/dev/cell.json"
   },
   {
-   "id": "s11",
+   "id": "s13",
    "repo": "SovereignWebsite/AgileCell__Video__Build-Not-Run",
    "path": "cell.json",
    "ref": "dev",
@@ -31,7 +47,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Build-Not-Run/blob/dev/cell.json"
   },
   {
-   "id": "s12",
+   "id": "s14",
    "repo": "SovereignWebsite/AgileCell__Video__CRM",
    "path": "cell.json",
    "ref": "dev",
@@ -39,7 +55,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__CRM/blob/dev/cell.json"
   },
   {
-   "id": "s13",
+   "id": "s15",
    "repo": "SovereignWebsite/AgileCell__Video__Estate-Debrief",
    "path": "cell.json",
    "ref": "dev",
@@ -47,7 +63,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Estate-Debrief/blob/dev/cell.json"
   },
   {
-   "id": "s14",
+   "id": "s16",
    "repo": "SovereignWebsite/AgileCell__Video__Higgsfield-Showreel",
    "path": "cell.json",
    "ref": "dev",
@@ -55,7 +71,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Higgsfield-Showreel/blob/dev/cell.json"
   },
   {
-   "id": "s15",
+   "id": "s17",
    "repo": "SovereignWebsite/AgileCell__Video__How-We-Publish",
    "path": "cell.json",
    "ref": "dev",
@@ -63,7 +79,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__How-We-Publish/blob/dev/cell.json"
   },
   {
-   "id": "s16",
+   "id": "s18",
    "repo": "SovereignWebsite/AgileCell__Video__Newsreel",
    "path": "cell.json",
    "ref": "dev",
@@ -71,28 +87,12 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Newsreel/blob/dev/cell.json"
   },
   {
-   "id": "s17",
+   "id": "s19",
    "repo": "SovereignWebsite/AgileCell__Video__SGit",
    "path": "cell.json",
    "ref": "dev",
    "commit": "edcc7b4",
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__SGit/blob/dev/cell.json"
-  },
-  {
-   "id": "s18",
-   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
-   "path": "cell.json",
-   "ref": "dev",
-   "commit": "323f70a",
-   "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage/blob/dev/cell.json"
-  },
-  {
-   "id": "s19",
-   "repo": "SovereignWebsite/AgileCell__Video__Session-Refresh",
-   "path": "cell.json",
-   "ref": "dev",
-   "commit": "2224597",
-   "url": "https://github.com/SovereignWebsite/AgileCell__Video__Session-Refresh/blob/dev/cell.json"
   },
   {
    "id": "s2",
@@ -104,6 +104,22 @@
   },
   {
    "id": "s20",
+   "repo": "SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage",
+   "path": "cell.json",
+   "ref": "dev",
+   "commit": "323f70a",
+   "url": "https://github.com/SovereignWebsite/AgileCell__Video__SSC-Folk-Heritage/blob/dev/cell.json"
+  },
+  {
+   "id": "s21",
+   "repo": "SovereignWebsite/AgileCell__Video__Session-Refresh",
+   "path": "cell.json",
+   "ref": "dev",
+   "commit": "2224597",
+   "url": "https://github.com/SovereignWebsite/AgileCell__Video__Session-Refresh/blob/dev/cell.json"
+  },
+  {
+   "id": "s22",
    "repo": "SovereignWebsite/AgileCell__Video__Sovereign-Creation",
    "path": "cell.json",
    "ref": "dev",
@@ -111,7 +127,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Sovereign-Creation/blob/dev/cell.json"
   },
   {
-   "id": "s21",
+   "id": "s23",
    "repo": "SovereignWebsite/AgileCell__Video__Web-Summit-Galaxy",
    "path": "cell.json",
    "ref": "dev",
@@ -119,7 +135,7 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__Web-Summit-Galaxy/blob/dev/cell.json"
   },
   {
-   "id": "s22",
+   "id": "s24",
    "repo": "SovereignWebsite/SovereignWebsite__IaC",
    "path": "org/repos.json",
    "ref": "dev",
@@ -128,6 +144,22 @@
   },
   {
    "id": "s3",
+   "repo": "SovereignWebsite/Site__Agent__Studio",
+   "path": "site/productions/pipeline.json",
+   "ref": "dev",
+   "commit": "051ee1f",
+   "url": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/pipeline.json"
+  },
+  {
+   "id": "s4",
+   "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
+   "path": "slate.json",
+   "ref": "dev",
+   "commit": "f36f7ec",
+   "url": "https://github.com/SovereignWebsite/AgileCell__Studio__Production-Office/blob/dev/slate.json"
+  },
+  {
+   "id": "s5",
    "repo": "SovereignWebsite/Site__Agent__Maestro",
    "path": "site/factory/**/agent.json",
    "ref": "dev",
@@ -135,7 +167,7 @@
    "url": "https://github.com/SovereignWebsite/Site__Agent__Maestro/tree/dev/site/factory/**/agent.json"
   },
   {
-   "id": "s4",
+   "id": "s6",
    "repo": "SovereignWebsite/SovereignWebsite__IaC",
    "path": "requests/",
    "ref": "dev",
@@ -143,7 +175,7 @@
    "url": "https://github.com/SovereignWebsite/SovereignWebsite__IaC/tree/dev/requests/"
   },
   {
-   "id": "s5",
+   "id": "s7",
    "repo": "SovereignWebsite/Site__Agent__Maestro",
    "path": "site/accounts/accounts.json",
    "ref": "dev",
@@ -151,7 +183,7 @@
    "url": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/accounts/accounts.json"
   },
   {
-   "id": "s6",
+   "id": "s8",
    "repo": "SovereignWebsite/AgileCell__Studio__Production-Office",
    "path": "cell.json",
    "ref": "dev",
@@ -159,28 +191,12 @@
    "url": "https://github.com/SovereignWebsite/AgileCell__Studio__Production-Office/blob/dev/cell.json"
   },
   {
-   "id": "s7",
+   "id": "s9",
    "repo": "SovereignWebsite/AgileCell__Video__ABP-Explainer",
    "path": "cell.json",
    "ref": "dev",
    "commit": "bbade39",
    "url": "https://github.com/SovereignWebsite/AgileCell__Video__ABP-Explainer/blob/dev/cell.json"
-  },
-  {
-   "id": "s8",
-   "repo": "SovereignWebsite/AgileCell__Video__AWS-Debrief-01",
-   "path": "cell.json",
-   "ref": "dev",
-   "commit": "671ac7f",
-   "url": "https://github.com/SovereignWebsite/AgileCell__Video__AWS-Debrief-01/blob/dev/cell.json"
-  },
-  {
-   "id": "s9",
-   "repo": "SovereignWebsite/AgileCell__Video__Agile-Cells",
-   "path": "cell.json",
-   "ref": "dev",
-   "commit": "2c938a3",
-   "url": "https://github.com/SovereignWebsite/AgileCell__Video__Agile-Cells/blob/dev/cell.json"
   },
   {
    "id": "all",
@@ -207,11 +223,11 @@
     {
      "text": "19 agents with their own areas, most in the Design team",
      "src": [
-      "s3"
+      "s5"
      ]
     },
     {
-     "text": "717 commits signed by its agents in the last 7 days",
+     "text": "718 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -219,12 +235,12 @@
     {
      "text": "leads 3 cells",
      "src": [
-      "s4"
+      "s6"
      ]
     }
    ],
    "src": [
-    "s5"
+    "s7"
    ]
   },
   {
@@ -242,7 +258,7 @@
     {
      "text": "27 agents with their own areas, most in the Customer and tool sites team",
      "src": [
-      "s3"
+      "s5"
      ]
     },
     {
@@ -254,12 +270,12 @@
     {
      "text": "status as written by the maestros: running",
      "src": [
-      "s5"
+      "s7"
      ]
     }
    ],
    "src": [
-    "s5"
+    "s7"
    ]
   },
   {
@@ -277,11 +293,11 @@
     {
      "text": "7 agents with their own areas, most in the Crm team",
      "src": [
-      "s3"
+      "s5"
      ]
     },
     {
-     "text": "1105 commits signed by its agents in the last 7 days",
+     "text": "1104 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -289,12 +305,12 @@
     {
      "text": "leads 13 cells",
      "src": [
-      "s4"
+      "s6"
      ]
     }
    ],
    "src": [
-    "s5"
+    "s7"
    ]
   },
   {
@@ -312,7 +328,7 @@
     {
      "text": "6 agents with their own areas, most in the Cartographer team",
      "src": [
-      "s3"
+      "s5"
      ]
     },
     {
@@ -324,12 +340,12 @@
     {
      "text": "1 wake schedule written in its areas",
      "src": [
-      "s3"
+      "s5"
      ]
     }
    ],
    "src": [
-    "s5"
+    "s7"
    ]
   },
   {
@@ -347,12 +363,12 @@
     {
      "text": "status as written by the maestros: homes requested",
      "src": [
-      "s5"
+      "s7"
      ]
     }
    ],
    "src": [
-    "s5"
+    "s7"
    ]
   },
   {
@@ -370,7 +386,7 @@
     {
      "text": "14 agents with their own areas, most in the Conductor team",
      "src": [
-      "s3"
+      "s5"
      ]
     },
     {
@@ -382,12 +398,12 @@
     {
      "text": "3 wake schedules written in its areas",
      "src": [
-      "s3"
+      "s5"
      ]
     }
    ],
    "src": [
-    "s5"
+    "s7"
    ]
   },
   {
@@ -405,12 +421,12 @@
     {
      "text": "status as written by the maestros: not in the swarm",
      "src": [
-      "s5"
+      "s7"
      ]
     }
    ],
    "src": [
-    "s5"
+    "s7"
    ]
   },
   {
@@ -428,12 +444,12 @@
     {
      "text": "status as written by the maestros: ready to start (START.md)",
      "src": [
-      "s5"
+      "s7"
      ]
     }
    ],
    "src": [
-    "s5"
+    "s7"
    ]
   },
   {
@@ -451,12 +467,12 @@
     {
      "text": "status as written by the maestros: needs a nudge in its chat to take a turn",
      "src": [
-      "s5"
+      "s7"
      ]
     }
    ],
    "src": [
-    "s5"
+    "s7"
    ]
   },
   {
@@ -474,12 +490,12 @@
     {
      "text": "status as written by the maestros: as needed",
      "src": [
-      "s5"
+      "s7"
      ]
     }
    ],
    "src": [
-    "s5"
+    "s7"
    ]
   },
   {
@@ -497,12 +513,12 @@
     {
      "text": "status as written by the maestros: none",
      "src": [
-      "s5"
+      "s7"
      ]
     }
    ],
    "src": [
-    "s5"
+    "s7"
    ]
   }
  ],
@@ -519,7 +535,7 @@
    "films": [],
    "phase": "forming",
    "src": [
-    "s6"
+    "s8"
    ]
   },
   {
@@ -534,7 +550,7 @@
    "films": [],
    "phase": "forming",
    "src": [
-    "s7"
+    "s9"
    ]
   },
   {
@@ -555,7 +571,7 @@
    ],
    "phase": "active",
    "src": [
-    "s8"
+    "s10"
    ]
   },
   {
@@ -601,7 +617,7 @@
    ],
    "phase": "finished",
    "src": [
-    "s9"
+    "s11"
    ]
   },
   {
@@ -642,7 +658,7 @@
    ],
    "phase": "finished",
    "src": [
-    "s10"
+    "s12"
    ]
   },
   {
@@ -678,7 +694,7 @@
    ],
    "phase": "finished",
    "src": [
-    "s11"
+    "s13"
    ]
   },
   {
@@ -693,7 +709,7 @@
    "films": [],
    "phase": "forming",
    "src": [
-    "s12"
+    "s14"
    ]
   },
   {
@@ -708,7 +724,7 @@
    "films": [],
    "phase": "forming",
    "src": [
-    "s13"
+    "s15"
    ]
   },
   {
@@ -744,7 +760,7 @@
    ],
    "phase": "active",
    "src": [
-    "s14"
+    "s16"
    ]
   },
   {
@@ -759,7 +775,7 @@
    "films": [],
    "phase": "forming",
    "src": [
-    "s15"
+    "s17"
    ]
   },
   {
@@ -800,7 +816,7 @@
    ],
    "phase": "active",
    "src": [
-    "s16"
+    "s18"
    ]
   },
   {
@@ -815,7 +831,7 @@
    "films": [],
    "phase": "forming",
    "src": [
-    "s17"
+    "s19"
    ]
   },
   {
@@ -830,7 +846,7 @@
    "films": [],
    "phase": "active",
    "src": [
-    "s18"
+    "s20"
    ]
   },
   {
@@ -886,7 +902,7 @@
    ],
    "phase": "finished",
    "src": [
-    "s19"
+    "s21"
    ]
   },
   {
@@ -901,7 +917,7 @@
    "films": [],
    "phase": "active",
    "src": [
-    "s20"
+    "s22"
    ]
   },
   {
@@ -922,7 +938,7 @@
    ],
    "phase": "dormant",
    "src": [
-    "s21"
+    "s23"
    ]
   }
  ],
@@ -1180,7 +1196,7 @@
   ],
   "note": "Agents with an agent.json in a public area, placeholders excluded; team is the seat repository; role text as written is in data/agents.json. Seats of customer and tool sites are folded into one team; counts and families only, no names.",
   "src": [
-   "s3"
+   "s5"
   ]
  },
  "sessions": {
@@ -1245,7 +1261,7 @@
   ],
   "how_counted": "one session per agent area that names a session; written by the agents, not read from Claude, so a session that stopped without updating its area still counts",
   "src": [
-   "s3"
+   "s5"
   ]
  },
  "schedules": {
@@ -1288,7 +1304,7 @@
   ],
   "how_counted": "wake or wakes fields in agents' own areas; none or disabled counted under \"off or not set\"; ids removed; accounts where agents write no wake show 0",
   "src": [
-   "s3"
+   "s5"
   ]
  },
  "repositories": {
@@ -1337,15 +1353,15 @@
    "cells": 16
   },
   "src": [
-   "s4",
-   "s22"
+   "s6",
+   "s24"
   ]
  },
  "activity": {
   "days": [
    {
     "date": "2026-11-23",
-    "commits": 761,
+    "commits": 760,
     "cells_started": 0,
     "film_versions": 0
    },
@@ -1387,7 +1403,7 @@
    },
    {
     "date": "2026-11-30",
-    "commits": 108,
+    "commits": 109,
     "cells_started": 0,
     "film_versions": 0
    }
@@ -1419,7 +1435,7 @@
    },
    {
     "repo": "Site__Platform__AWS",
-    "commits": 193
+    "commits": 192
    },
    {
     "repo": "Site__Platform__Instagram",
@@ -1508,7 +1524,7 @@
     },
     {
      "date": "2026-11-30",
-     "commits": 88
+     "commits": 89
     }
    ],
    "cl-2": [
@@ -1548,7 +1564,7 @@
    "cl-3": [
     {
      "date": "2026-11-23",
-     "commits": 220
+     "commits": 219
     },
     {
      "date": "2026-11-24",
@@ -1691,9 +1707,87 @@
  },
  "waiting_on_dinis": [
   {
-   "what": "Decide which of b.abp's draft policies for account B's 22 agents to enforce, and in which mode.",
+   "what": "Newsreel: watch v0.2 and answer the five questions in its brief.",
+   "who": "cl-3.productions",
+   "link": "https://studio.agents.sovereignweb.site/productions/newsreel/v0.2/",
+   "from": "studio pipeline",
+   "since": "2026-11-29",
+   "current": true,
+   "src": [
+    "s3"
+   ]
+  },
+  {
+   "what": "Social posting: watch v0.4 and its article, then sign the exact version.",
+   "who": "cl-3.productions",
+   "link": "https://studio.agents.sovereignweb.site/productions/social-posting/v0.4/",
+   "from": "studio pipeline",
+   "since": "2026-11-29",
+   "current": true,
+   "src": [
+    "s3"
+   ]
+  },
+  {
+   "what": "Dev debrief film 01: watch v0.3, sign the exact version, then record it.",
+   "who": "cl-3.productions",
+   "link": "https://studio.agents.sovereignweb.site/productions/dev-debriefs/film-01/v0.3/",
+   "from": "studio pipeline",
+   "since": "2026-11-29",
+   "current": true,
+   "src": [
+    "s3"
+   ]
+  },
+  {
+   "what": "Higgsfield showreel: watch v0.4 and decide whether two internal infographic tests may be shown.",
+   "who": "cl-3.productions",
+   "link": "https://studio.agents.sovereignweb.site/productions/higgsfield-showreel/v0.4/",
+   "from": "studio pipeline",
+   "since": "2026-11-29",
+   "current": true,
+   "src": [
+    "s3"
+   ]
+  },
+  {
+   "what": "ABP film: send your notes on treatment v0.3, section 7.",
+   "who": "cl-3.productions",
+   "link": "https://studio.agents.sovereignweb.site/productions/abp-film/treatment.md",
+   "from": "studio pipeline",
+   "since": "2026-11-29",
+   "current": true,
+   "src": [
+    "s3"
+   ]
+  },
+  {
+   "what": "Start the waiting film cells in cl-3.conductor's session.",
+   "who": "cl-3.productions",
+   "link": "https://github.com/SovereignWebsite/Site__Agent__Studio/blob/dev/site/productions/pipeline.json",
+   "from": "studio pipeline",
+   "since": "2026-11-29",
+   "current": true,
+   "src": [
+    "s3"
+   ]
+  },
+  {
+   "what": "Review the SSC folk heritage films and sign the exact versions.",
+   "who": "cl-1.head-of-production",
+   "link": "https://github.com/SovereignWebsite/AgileCell__Studio__Production-Office/blob/dev/slate.json",
+   "from": "production office",
+   "since": "2026-11-30",
+   "current": true,
+   "src": [
+    "s4"
+   ]
+  },
+  {
+   "what": "Decide which of cl-2.abp's draft policies for account B's 22 agents to enforce, and in which mode.",
    "who": "b.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/now.md",
+   "from": "maestro note",
    "since": "2026-11-29",
    "current": true,
    "src": [
@@ -1701,9 +1795,10 @@
    ]
   },
   {
-   "what": "Tell instagram.b to run its signing setup, so it can make its key and first commit.",
+   "what": "Tell cl-2.instagram to run its signing setup, so it can make its key and first commit.",
    "who": "b.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/now.md",
+   "from": "maestro note",
    "since": "2026-11-29",
    "current": true,
    "src": [
@@ -1711,43 +1806,14 @@
    ]
   },
   {
-   "what": "Say yes to attaching b.maestro's new per-account home repository with push.",
+   "what": "Say yes to attaching cl-2.maestro's new per-account home repository with push.",
    "who": "b.maestro",
    "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-b/now.md",
+   "from": "maestro note",
    "since": "2026-11-29",
    "current": true,
    "src": [
     "s1"
-   ]
-  },
-  {
-   "what": "Set the factory app's variable and secret in the AgileCells IaC apply environment, then merge its PR.",
-   "who": "c.maestro",
-   "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-c/restart.md",
-   "since": "2026-11-28",
-   "current": true,
-   "src": [
-    "s2"
-   ]
-  },
-  {
-   "what": "Merge the Productions and Maestro ChatGPT home repositories in factory.c's session.",
-   "who": "c.maestro",
-   "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-c/restart.md",
-   "since": "2026-11-28",
-   "current": true,
-   "src": [
-    "s2"
-   ]
-  },
-  {
-   "what": "Say attach in c.agile-cells's session and confirm cl-3.agile-cells.",
-   "who": "c.maestro",
-   "link": "https://github.com/SovereignWebsite/Site__Agent__Maestro/blob/dev/site/factory/dinis-cruz/account-c/restart.md",
-   "since": "2026-11-28",
-   "current": true,
-   "src": [
-    "s2"
    ]
   }
  ],

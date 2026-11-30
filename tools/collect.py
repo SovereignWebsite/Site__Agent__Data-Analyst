@@ -338,10 +338,13 @@ OVERRIDES = [("new per-account home", "Say yes to attaching b.maestro's new per-
              ("setup-signing.sh instagram.b", "Tell instagram.b to run its signing setup, so it can make its key and first commit."),
              ("Site__Agent__Maestro__ChatGPT__1", "Merge the Productions and Maestro ChatGPT home repositories in factory.c's session."),
              ("c.agile-cells's session", "Say attach in c.agile-cells's session and confirm cl-3.agile-cells."),('FACTORY_APP_ID', "Set the factory app's variable and secret in the AgileCells IaC apply environment, then merge its PR.")]
+def fullnames(t):
+    t = re.sub(r'\b([a-g])\.(?!g\b)([a-z][\w-]*)', lambda m: f"{ACC_BY_LETTER[m.group(1)]}.{m.group(2)}", t)
+    return re.sub(r"\b([a-z][\w-]*)\.([a-g])\b(?![.\w])", lambda m: f"{ACC_BY_LETTER[m.group(2)]}.{m.group(1)}", t)
 def plain(t):
     if 'a private person' in t: return None
     for k, v in OVERRIDES:
-        if k in t: return v
+        if k in t: return fullnames(v)
     if '=' in t or re.search(r'[A-Z][A-Z_]{5,}', t): return None
     t = re.sub(r'https?://\S+|\([^)]*\)', '', t)
     t = re.sub(r'\s+', ' ', t).strip(' -:;,.')
@@ -350,8 +353,13 @@ def plain(t):
         t = t[:117].rsplit(' ', 1)[0].rstrip(' ,;:-')
     if len(t) < 12: return None
     t = re.sub(r'\s+([,;:.])', r'\1', t)
+    t = fullnames(t)
     return (t if re.match(r'\w+\.\w', t) else t[0].upper() + t[1:]) + '.'
-def link_ok(u):  # github.com pages 403 through the agent proxy, so the same file is checked on raw.githubusercontent.com
+def link_ok(u):
+    m = re.match(r'https://github\.com/([^/]+/[^/]+)/blob/dev/(.+)', u)
+    if m: u = f'https://raw.githubusercontent.com/{m.group(1)}/dev/{m.group(2)}'
+    return link_ok_raw(u)
+def link_ok_raw(u):  # github.com pages 403 through the agent proxy, so the same file is checked on raw.githubusercontent.com
     r = subprocess.run(['curl', '-s', '-o', '/dev/null', '-m', '15', '-w', '%{http_code}', '-L', u], capture_output=True, text=True).stdout
     return r.startswith('2') or r == ''  # empty means no network: do not drop
 def wsince(w):
@@ -364,10 +372,40 @@ for w in pool:
     if len(picked) >= 10 or peracc[w['account']] >= 3: continue
     w['plain'] = plain(w['text'])
     if w['plain'] and link_ok('https://raw.githubusercontent.com/SovereignWebsite/%s/dev/%s' % (w['source']['repo'], w['source']['path'])): picked.append(w); peracc[w['account']] += 1
-wait10 = [{'what': w['plain'], 'who': who.get(w['account']) or w['account'], 'link': url_of(w['source']['repo'], w['source']['path']), 'since': w['since'], 'current': w['since'] >= (NOW - datetime.timedelta(days=3)).strftime('%Y-%m-%d'), 'src': [S(w['source']['repo'], w['source']['path'])]} for w in picked]
+wait10 = [{'what': w['plain'], 'who': who.get(w['account']) or w['account'], 'link': url_of(w['source']['repo'], w['source']['path']), 'from': 'maestro note', 'since': w['since'], 'current': w['since'] >= (NOW - datetime.timedelta(days=3)).strftime('%Y-%m-%d'), 'src': [S(w['source']['repo'], w['source']['path'])]} for w in picked]
 PEOPLE_RX = re.compile('|'.join(re.escape(x) for x in sorted(people_slugs)), re.I) if people_slugs else None
 def mask_repo(n):
     return 'a customer site' if PEOPLE_RX and PEOPLE_RX.search(n) or re.match(r'Site__(Artist|CV|Designer|Founder|Manager|Author|Talent|Sport)__', n) else n
+def short(t, n):
+    t = re.sub(r'https?://\S+|\([^)]*\)', '', t); t = re.sub(r'\s+', ' ', t).strip(' -:;,.')
+    t = re.split(r'(?<=[a-z0-9])[.;:] ', t)[0]
+    return t if len(t) <= n else t[:n].rsplit(' ', 1)[0].rstrip(' ,;:-')
+PIPE_TEXT = {'newsreel': 'Newsreel: watch v0.2 and answer the five questions in its brief.',
+             'social-posting': 'Social posting: watch v0.4 and its article, then sign the exact version.',
+             'dev-debriefs/film-01': 'Dev debrief film 01: watch v0.3, sign the exact version, then record it.',
+             'higgsfield-showreel': 'Higgsfield showreel: watch v0.4 and decide whether two internal infographic tests may be shown.',
+             'abp-film': 'ABP film: send your notes on treatment v0.3, section 7.'}
+extra = []
+pl = jl(f'{SRC}/Site__Agent__Studio/site/productions/pipeline.json') or {}
+pl_since = re.sub(r' .*', '', str(pl.get('updated', '')))
+for it in pl.get('waiting_on_dinis', []):
+    film = (it.get('film') or '').split('/')[-1].replace('-', ' ')
+    pre = (film[:1].upper() + film[1:] + ': ') if film else ''
+    body = short(it['ask'], 116 - len(pre))
+    body = fullnames(body if not pre else body[:1].lower() + body[1:])
+    key = (it.get('film') or '') or ('abp-film' if 'abp-film' in str(it.get('link')) else '')
+    what = PIPE_TEXT.get(key) or re.sub(r'\s+([,;:.])', r'\1', (pre + body)[:118].rstrip()) + '.'
+    link = ('https://studio.agents.sovereignweb.site/productions/' + it['link']) if it.get('link') else url_of('Site__Agent__Studio', 'site/productions/pipeline.json')
+    extra.append({'what': what, 'who': 'cl-3.productions', 'link': link, 'from': 'studio pipeline', 'since': pl_since, 'current': pl_since >= cut, 'src': [S('Site__Agent__Studio', 'site/productions/pipeline.json')]})
+sl = jl(f'{SRC}/AgileCell__Studio__Production-Office/slate.json') or {}
+sl_since = str(sl.get('updated', ''))[:10]
+for k, lst in sl.items():
+    if isinstance(lst, list):
+        for it in lst:
+            if isinstance(it, dict) and re.search(r'waiting for Dinis|waits on Dinis', str(it.get('state', '')), re.I):
+                extra.append({'what': f"Review the {it.get('title', it.get('id'))} films and sign the exact versions.", 'who': 'cl-1.head-of-production', 'link': url_of('AgileCell__Studio__Production-Office', 'slate.json'), 'from': 'production office', 'since': sl_since, 'current': sl_since >= cut, 'src': [S('AgileCell__Studio__Production-Office', 'slate.json')]})
+extra = [e for e in extra if e['current'] and link_ok(e['link'])]
+wait10 = ([e for e in extra if e['from'] == 'studio pipeline'] + [e for e in extra if e['from'] == 'production office'] + wait10)[:10]
 ex_list = [{'kind': k, 'count': n} for k, n in sorted(excl.items())]
 est = {'schema': 'estate-debrief/1', 'read_at': READ_AT, 'window': {'from': activity['window']['from'], 'to': activity['window']['to']},
        'sources': [], 'accounts': [account_row(a) for a in accounts],

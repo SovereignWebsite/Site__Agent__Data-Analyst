@@ -316,6 +316,17 @@ for x in INV:
     kinds['cell' if x['group'] == 'cells' else 'account home' if re.match(r'Site__Agent__(Maestro|Router)__', n) else 'agent home' if x['group'] == 'agents' or x['home'] else 'iac' if n == 'SovereignWebsite__IaC' else 'site'] += 1
 # waiting on Dinis: at most 10, newest areas first, spread across accounts
 who = {a['id']: a['maestro'] for a in accounts}
+FAMILIES = [('studio', r'design|studio|art director|creative director|audience|story editor|head of production|distribution|finance|productions|stories|slides|library'),
+            ('sites and customers', r'customer|sites|onboarding|startups|factory|conductor|feedback'),
+            ('maestros and routers', r'maestro|router|hub|helm|migration'),
+            ('decisions and strategy', r'decisions|strategy|holacracy|counsel|sherpa|landscape|cartographer|synthetic'),
+            ('CRM', r'crm|outreach|mail'),
+            ('security and policy', r'abp|security|accountant|observability|iac|devops|dev$|aws|vault'),
+            ('audio and social', r'suno|social|instagram|audio|elevenlabs|soundcloud')]
+def family_of(t):
+    for f, rx in FAMILIES:
+        if re.search(rx, t.lower()): return f
+    return 'other'
 def phase_of(st):
     t = st.lower()
     if re.search(r'finished|case study', t): return 'finished'
@@ -363,9 +374,9 @@ est = {'schema': 'estate-debrief/1', 'read_at': READ_AT, 'window': {'from': acti
        'cells': [{'name': c['repo'], 'topic': c['topic'], 'title': c['title'], 'address': c['address'], 'lead': c['lead'], 'status': c['status'],
                   'started': c['started'], 'account': account_of(c['lead']), 'films': [{'title': c['title'], 'version': v, 'status': c['status']} for v in c['versions']],
                   'phase': phase_of(c['status'] or ''), 'src': [S(c['repo'], 'cell.json')]} for c in cells],
-       'agents': {'total': len(real), 'by_team': [{'team': t, 'count': len(n), 'names': [] if t == 'Customer and tool sites' else sorted(n)} for t, n in sorted(team_names.items(), key=lambda kv: -len(kv[1]))],
+       'agents': {'total': len(real), 'by_team': [{'team': t, 'family': family_of(t), 'count': len(n), 'names': []} for t, n in sorted(team_names.items(), key=lambda kv: -len(kv[1]))],
                   'by_account': [{'account': a['id'], 'count': sum(1 for g in real if g['account'] == a['id'])} for a in accounts] + ([{'account': 'unknown', 'count': sum(1 for g in real if g['account'] == 'unknown')}] if any(g['account'] == 'unknown' for g in real) else []),
-                  'note': 'Agents with an agent.json in a public area, placeholders excluded; team is the seat repository; role text as written is in data/agents.json. Seats of customer and tool sites are folded into one team (count only).', 'src': [S('Site__Agent__Maestro', MA)]},
+                  'note': 'Agents with an agent.json in a public area, placeholders excluded; team is the seat repository; role text as written is in data/agents.json. Seats of customer and tool sites are folded into one team; counts and families only, no names.', 'src': [S('Site__Agent__Maestro', MA)]},
        'sessions': {'total': sum(1 for g in real if g['has_session']), 'active': sum(1 for g in real if g['has_session'] and re.match(r'working|active|waiting|setting|starting|live|cell running|set up', g['state'])),
                     'by_account': [{'account': a['id'], 'count': sum(1 for g in real if g['account'] == a['id'] and g['has_session']), 'active': sum(1 for g in real if g['account'] == a['id'] and g['has_session'] and re.match(r'working|active|waiting|setting|starting|live|cell running|set up', g['state']))} for a in accounts],
                     'how_counted': 'one session per agent area that names a session; written by the agents, not read from Claude, so a session that stopped without updating its area still counts', 'src': [S('Site__Agent__Maestro', MA)]},

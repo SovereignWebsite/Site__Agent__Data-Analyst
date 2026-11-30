@@ -1,6 +1,6 @@
 {
  "schema": "estate-debrief/1",
- "read_at": "2026-11-30T01:10Z",
+ "read_at": "2026-11-30T01:11Z",
  "window": {
   "from": "2026-11-23",
   "to": "2026-11-30"
@@ -281,7 +281,7 @@
      ]
     },
     {
-     "text": "1106 commits signed by its agents in the last 7 days",
+     "text": "1105 commits signed by its agents in the last 7 days",
      "src": [
       "all"
      ]
@@ -931,261 +931,201 @@
   "by_team": [
    {
     "team": "Customer and tool sites",
+    "family": "sites and customers",
     "count": 13,
     "names": []
    },
    {
     "team": "Design",
+    "family": "studio",
     "count": 6,
-    "names": [
-     "a.crm.design",
-     "a.design",
-     "cl-6.design",
-     "design.b",
-     "design.b.rounds",
-     "design.d"
-    ]
+    "names": []
    },
    {
     "team": "Maestro",
+    "family": "maestros and routers",
     "count": 6,
-    "names": [
-     "a.maestro",
-     "b.maestro",
-     "cl-4.maestro",
-     "cl-6.maestro",
-     "f.maestro",
-     "g.maestro"
-    ]
+    "names": []
    },
    {
     "team": "Crm",
+    "family": "CRM",
     "count": 5,
-    "names": [
-     "a.crm.studio",
-     "c.crm.dev",
-     "c.crm.flows",
-     "c.crm.fractal",
-     "c.crm.studio"
-    ]
+    "names": []
    },
    {
     "team": "Router",
+    "family": "maestros and routers",
     "count": 4,
-    "names": [
-     "c1.router",
-     "cl-6.router",
-     "m1.router",
-     "router.a"
-    ]
+    "names": []
    },
    {
     "team": "Conductor",
+    "family": "sites and customers",
     "count": 3,
-    "names": [
-     "b.conductor",
-     "cl-6.conductor",
-     "cl-6.conductor-cbr"
-    ]
+    "names": []
    },
    {
     "team": "Observability",
+    "family": "security and policy",
     "count": 3,
-    "names": [
-     "cl-6.observability",
-     "cl-6.observability-sw",
-     "observability.b"
-    ]
+    "names": []
    },
    {
     "team": "Sites",
+    "family": "sites and customers",
     "count": 3,
-    "names": [
-     "a.sites",
-     "sites-pages.a",
-     "sites.b"
-    ]
+    "names": []
    },
    {
     "team": "Strategy",
+    "family": "decisions and strategy",
     "count": 3,
-    "names": [
-     "b.strategy",
-     "cl-6.strategy",
-     "d.strategy"
-    ]
+    "names": []
    },
    {
     "team": "Abp",
+    "family": "security and policy",
     "count": 2,
-    "names": [
-     "b.abp",
-     "c.abp"
-    ]
+    "names": []
    },
    {
     "team": "Accountant",
+    "family": "security and policy",
     "count": 2,
-    "names": [
-     "b.accountant",
-     "cl-6.accountant"
-    ]
+    "names": []
    },
    {
     "team": "Decisions",
+    "family": "decisions and strategy",
     "count": 2,
-    "names": [
-     "cl-6.decisions",
-     "decisions.b"
-    ]
+    "names": []
    },
    {
     "team": "Social",
+    "family": "audio and social",
     "count": 2,
-    "names": [
-     "b.social",
-     "cl-6.social"
-    ]
+    "names": []
    },
    {
     "team": "Art director",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "cl-1.art-director"
-    ]
+    "names": []
    },
    {
     "team": "Audience panel",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "cl-1.audience-panel"
-    ]
+    "names": []
    },
    {
     "team": "Cartographer",
+    "family": "decisions and strategy",
     "count": 1,
-    "names": [
-     "d.cartographer"
-    ]
+    "names": []
    },
    {
     "team": "Creative director",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "cl-1.creative-director"
-    ]
+    "names": []
    },
    {
     "team": "Devops",
+    "family": "security and policy",
     "count": 1,
-    "names": [
-     "a.devops"
-    ]
+    "names": []
    },
    {
     "team": "Distribution",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "cl-1.distribution"
-    ]
+    "names": []
    },
    {
     "team": "Factory",
+    "family": "sites and customers",
     "count": 1,
-    "names": [
-     "a.factory"
-    ]
+    "names": []
    },
    {
     "team": "Feedback",
+    "family": "sites and customers",
     "count": 1,
-    "names": [
-     "a.feedback"
-    ]
+    "names": []
    },
    {
     "team": "Finance",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "cl-1.finance"
-    ]
+    "names": []
    },
    {
     "team": "Head of production",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "cl-1.head-of-production"
-    ]
+    "names": []
    },
    {
     "team": "Library",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "d.library"
-    ]
+    "names": []
    },
    {
     "team": "Onboarding",
+    "family": "sites and customers",
     "count": 1,
-    "names": [
-     "cl-6.onboarding"
-    ]
+    "names": []
    },
    {
     "team": "Slides",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "slides.d"
-    ]
+    "names": []
    },
    {
     "team": "Startups",
+    "family": "sites and customers",
     "count": 1,
-    "names": [
-     "startups.b"
-    ]
+    "names": []
    },
    {
     "team": "Stories",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "b.stories"
-    ]
+    "names": []
    },
    {
     "team": "Story editor",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "cl-1.story-editor"
-    ]
+    "names": []
    },
    {
     "team": "Studio manager",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "cl-1.studio-manager"
-    ]
+    "names": []
    },
    {
     "team": "Studio",
+    "family": "studio",
     "count": 1,
-    "names": [
-     "cl-6.studio"
-    ]
+    "names": []
    },
    {
     "team": "Suno",
+    "family": "audio and social",
     "count": 1,
-    "names": [
-     "suno.b"
-    ]
+    "names": []
    },
    {
     "team": "Vault keeper",
+    "family": "security and policy",
     "count": 1,
-    "names": [
-     "b.vault.keeper"
-    ]
+    "names": []
    }
   ],
   "by_account": [
@@ -1238,7 +1178,7 @@
     "count": 1
    }
   ],
-  "note": "Agents with an agent.json in a public area, placeholders excluded; team is the seat repository; role text as written is in data/agents.json. Seats of customer and tool sites are folded into one team (count only).",
+  "note": "Agents with an agent.json in a public area, placeholders excluded; team is the seat repository; role text as written is in data/agents.json. Seats of customer and tool sites are folded into one team; counts and families only, no names.",
   "src": [
    "s3"
   ]
@@ -1405,7 +1345,7 @@
   "days": [
    {
     "date": "2026-11-23",
-    "commits": 762,
+    "commits": 761,
     "cells_started": 0,
     "film_versions": 0
    },
@@ -1479,7 +1419,7 @@
    },
    {
     "repo": "Site__Platform__AWS",
-    "commits": 194
+    "commits": 193
    },
    {
     "repo": "Site__Platform__Instagram",
@@ -1608,7 +1548,7 @@
    "cl-3": [
     {
      "date": "2026-11-23",
-     "commits": 221
+     "commits": 220
     },
     {
      "date": "2026-11-24",
@@ -1742,7 +1682,7 @@
     }
    ]
   },
-  "total_commits": 4681,
+  "total_commits": 4680,
   "repos_active": 159,
   "note": "git log of each repository clone; commits without an Agent: trailer (659) count in days and repos but not in agents. Branches: default branch only.",
   "src": [
